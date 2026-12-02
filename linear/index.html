@@ -266,6 +266,22 @@ mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hi
 .exam-audit table { min-width: 640px; }
 .exam-audit th { max-width: 140px; }
 .exam-audit td p { margin: 4px 0; }
+.anim-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.anim-head b { font-size: 15px; }
+.anim-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.anim-pills .btn { padding: 5px 10px; font-size: 13px; }
+.anim-pills .btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.anim-stage { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.anim-stage span { font-size: 12.5px; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.anim-stage span.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.anim-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.anim-box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.anim-box h5 { margin: 0 0 4px; font-size: 13px; color: var(--accent); }
+.anim-box.warn h5 { color: var(--bad); }
+.anim-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.anim-links a { display: block; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.4; }
+.anim-links a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 520px) { .anim-cmp, .anim-links { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -2830,7 +2846,7 @@ const LESSONS = {
         "html": "<p><b>这节解决什么：</b>同一个映射 $T:V\\to V$，换一组基后矩阵怎么变。</p><p><b>推导：</b></p><ol><li>旧基 $\\mathcal B$，新基 $\\mathcal B'$。$S$ 的列 = 新基向量在旧基下的坐标，于是 $[v]_{\\mathcal B}=S[v]_{\\mathcal B'}$。</li><li>旧矩阵 $A$：$[T(v)]_{\\mathcal B}=A[v]_{\\mathcal B}$。把两边都换成新坐标：$S[T(v)]_{\\mathcal B'}=AS[v]_{\\mathcal B'}$。</li><li>左乘 $S^{-1}$：$[T(v)]_{\\mathcal B'}=S^{-1}AS\\,[v]_{\\mathcal B'}$。</li></ol><p>所以新矩阵 $$A'=S^{-1}AS.$$这叫<b>相似变换</b>。记不清时按上面三步推一遍，不要凭感觉把 $S$ 和 $S^{-1}$ 对调。</p><p><b>小例子：</b>$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，新基 $(1,1),(1,-1)$：$T(1,1)=(3,3)=3\\cdot(1,1)$，$T(1,-1)=(1,-1)$，所以新矩阵 $\\operatorname{diag}(3,1)$（见变种题）。</p><p><b>提醒：</b></p><ul><li>换基只改变坐标，核和像这两个子空间本身不变。</li><li>$\\dim\\ker T+\\dim\\operatorname{Im}T=n$ 不代表 $V=\\ker T\\oplus\\operatorname{Im}T$。例如 $T(x,y)=(y,0)$：核和像都是 $x$ 轴，交不为零。</li></ul>"
       }
     ],
-    "widget": null,
+    "widget": "transformAnimLab",
     "concepts": [
       {
         "id": "tr1-c1",
@@ -3025,7 +3041,7 @@ const LESSONS = {
         "html": "<p><b>这节解决什么：</b>特征多项式有重根时，怎样判断能否对角化。</p><p><b>两种重数：</b></p><ul><li><b>代数重数</b>：$\\lambda$ 作为特征多项式根的重数；</li><li><b>几何重数</b>：$\\dim E_\\lambda$，即属于 $\\lambda$ 的线性无关特征向量最多几个，$=n-r(A-\\lambda I)$。</li></ul><p>总有 $1\\le$ 几何重数 $\\le$ 代数重数。</p><p><b>判定：</b>$A$ 在数域 $F$ 上可对角化 $\\iff$ 特征多项式在 $F$ 中能完全分解成一次因式，并且每个特征值的几何重数 = 代数重数（等价地：各特征空间维数之和 $=n$）。</p><p><b>小例子：</b>$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$：特征值 2（代数重数 2），$A-2I=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ 秩 1，几何重数 $2-1=1\\lt2$，不能对角化。而 $2I$ 同样是二重根，几何重数 2，可以。</p><p><b>提醒：</b></p><ul><li>有重根不代表不能对角化，必须算 $r(A-\\lambda I)$。</li><li>行列式为 0 只说明 0 是特征值，与能否对角化无关。</li><li>要说清数域：实矩阵在 $\\mathbb C$ 上可对角化，不代表在 $\\mathbb R$ 上可以（见延伸题）。</li></ul>"
       }
     ],
-    "widget": null,
+    "widget": "eigenScanLab",
     "concepts": [
       {
         "id": "eig1-c1",
@@ -3185,7 +3201,7 @@ const LESSONS = {
         "html": "<p><b>这节解决什么：</b>求 $A^k$ 的两条捷径。</p><p><b>捷径 1：对角化。</b>若 $A=PDP^{-1}$，则 $$A^k=PDP^{-1}\\cdot PDP^{-1}\\cdots=PD^kP^{-1},$$而 $D^k$ 只需把对角元各自 $k$ 次方。用投影写时：$A=aE_a+bE_b$，则 $A^k=a^kE_a+b^kE_b$。</p><p><b>捷径 2：$A=I+N$ 且 $N^2=0$。</b>$I$ 与 $N$ 可交换，用二项式定理，含 $N^2$ 及更高次的项全为 0：$$A^k=I+kN.$$这时 $A$ 可能不能对角化，但照样能求幂。</p><p><b>小例子：</b>$A=\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}=I+N$，$N=\\begin{pmatrix}0&3\\\\0&0\\end{pmatrix}$，$N^2=0$，$A^k=\\begin{pmatrix}1&3k\\\\0&1\\end{pmatrix}$。</p><p><b>约定：</b>本课 $k\\ge0$ 为整数，$A^0=I$。有零特征值时，$k=0$ 单独按 $A^0=I$ 处理，不要去算 $0^0$。</p><p><b>检验：</b>算完代入 $k=0$（应得 $I$）、$k=1$（应得 $A$），并检查 $A^{k+1}=A\\cdot A^k$。</p>"
       }
     ],
-    "widget": null,
+    "widget": "similarityAnimLab",
     "concepts": [
       {
         "id": "eig2-c1",
@@ -3505,7 +3521,7 @@ const LESSONS = {
         "html": "<p><b>这节解决什么：</b>同一个二次型可以化成很多种标准形，但正项、负项、零项的个数不变。</p><p><b>惯性定律（实数域）：</b>标准形中正系数个数 $p$、负系数个数 $q$、零系数个数 $z$ 与选用哪个可逆替换无关。$p$ 叫正惯性指数，$q$ 叫负惯性指数，秩 $=p+q$。</p><p><b>规范形：</b>把每个非零项缩放 $u_i=\\sqrt{|d_i|}\\,y_i$，系数变成 $\\pm1$：$$u_1^2+\\cdots+u_p^2-u_{p+1}^2-\\cdots-u_{p+q}^2\\ (\\text{另有}\\ z\\ \\text{个零项}).$$</p><p><b>例：</b>$2u^2+v^2-w^2$：$p=2,q=1,z=0$，秩 3；令 $U=\\sqrt2u$ 得规范形 $U^2+v^2-w^2$。</p><p><b>判定：</b>两个实对称矩阵合同 $\\iff$ 惯性 $(p,q,z)$ 相同。</p><p><b>注意：</b></p><ul><li>零项不是“把变量删掉”，变量个数不变，只是那些方向上二次型取 0。</li><li>使 $q(x)=0$ 的向量不一定在 $A$ 的核里：$q=x^2-y^2$ 在 $(1,1)$ 处为 0，但 $A(1,1)^T=(1,-1)^T\\ne0$。</li><li>以上都在实数域。复数域中 $-y^2=(iy)^2$，只按秩分类，惯性没有意义。</li></ul>"
       }
     ],
-    "widget": null,
+    "widget": "congruenceQuadLab",
     "concepts": [
       {
         "id": "qu1-c1",
@@ -4237,6 +4253,16 @@ function viewHome() {
   <span class="live"><a href="#eu2/p-eu2-proj-iff">练习：P²=P=Pᵀ 与 N(AᵀA)=N(A)</a></span>
   <span class="live"><a href="#eu2/p-eu2-orth-det-cayley">延伸：Cayley 变换与正交行列式</a></span>
  </div></section>
+ <section class="block"><div class="sec-head"><h2>互动动画：线性变换、相似、合同、正定与二次型</h2><span class="t">点开直接播放</span></div>
+ <p>针对线性空间之后的抽象概念，做了 6 个可拖动/播放的几何动画，帮你把公式变成一眼看懂的图形。</p>
+ <div class="anim-links">
+  <a href="#tr1/widget">① 线性变换：网格变形、核像塌缩与复合</a>
+  <a href="#eig1/widget">② 特征向量扫描仪：转一圈找“不拐弯”方向</a>
+  <a href="#eig2/widget">③ 相似 P⁻¹AP 与矩阵幂三步拆解</a>
+  <a href="#eig3/widget">④ 实对称正交对角化：纯旋转拆解</a>
+  <a href="#qu1/widget">⑤ 合同 CᵀAC vs 相似 ＋ 配方化标准形</a>
+  <a href="#qu2/widget">⑥ 正定 / 半正定 / 不定 / 负定 3D 碗形曲面</a>
+ </div></section>
  <section class="block"><div class="sec-head"><h2>回看第20讲：正交矩阵、QR、正交补与投影</h2></div>
  <p>先学正交矩阵和逐列 QR，再学正交补与最近点。每半段约 15 分钟。</p>
  <div class="days">
@@ -4454,7 +4480,7 @@ function render() {
   refreshNavProgress();
   if (isLesson && LESSONS[v].widget) {
     const w = $("#widget");
-    if (w) ({ vectorSpanLab, eliminationLab, determinantLab, projectionLab, spectralLab, quadraticLab, examClock })[LESSONS[v].widget](w);
+    if (w) ({ vectorSpanLab, eliminationLab, determinantLab, projectionLab, transformAnimLab, eigenScanLab, similarityAnimLab, spectralLab, congruenceQuadLab, quadraticLab, examClock })[LESSONS[v].widget](w);
   }
   view.querySelectorAll("[data-pv]").forEach(pv => updatePreview(pv.dataset.pv, true));
   const target = anchor && isLesson ? document.getElementById(anchor) : null;
@@ -4664,15 +4690,389 @@ function projectionLab(mount){
  function draw(){const out=mount.querySelector('#pj-out'),svg=mount.querySelector('#pj-svg');if(inputs.some(x=>x.value===''||!Number.isFinite(+x.value)||Math.abs(+x.value)>4)){out.textContent='每个分量请输入−4到4的有限实数。';svg.textContent='';return;}const[a,b,x,y]=inputs.map(x=>+x.value),norm=a*a+b*b;if(norm===0){out.textContent='u=0时span{u}={0}，投影p=0、残差r=v；不能除以u·u。';svg.textContent='零子空间没有非零方向向量。';return;}const t=(a*x+b*y)/norm,px=t*a,py=t*b,rx=x-px,ry=y-py,X=x=>200+30*x,Y=y=>200-30*y;const lineScale=5/Math.sqrt(norm);svg.innerHTML=`<svg viewBox="0 0 400 400" style="width:100%;max-width:400px" role="img" aria-label="正交投影和垂直残差"><path d="M20 200H380M200 20V380" stroke="var(--line)"/><line x1="${X(-a*lineScale)}" y1="${Y(-b*lineScale)}" x2="${X(a*lineScale)}" y2="${Y(b*lineScale)}" stroke="var(--muted)"/><path d="M200 200L${X(x)} ${Y(y)}" stroke="var(--ink)" stroke-width="3"/><path d="M200 200L${X(px)} ${Y(py)}L${X(x)} ${Y(y)}" stroke="var(--accent)" fill="none" stroke-width="3" stroke-dasharray="7 4"/><circle cx="${X(px)}" cy="${Y(py)}" r="5" fill="var(--accent)"/></svg>`;out.textContent=`p=(${px.toFixed(4)},${py.toFixed(4)})；r=(${rx.toFixed(4)},${ry.toFixed(4)})；u·r=${(a*rx+b*ry).toFixed(8)}；||v||²−||p||²−||r||²=${(x*x+y*y-px*px-py*py-rx*rx-ry*ry).toFixed(8)}`;}
  inputs.forEach(x=>x.oninput=draw);mount.querySelector('#pj-zero').onclick=()=>{inputs[0].value='0';inputs[1].value='0';draw();};mount.querySelector('#pj-reset').onclick=()=>{inputs.forEach((x,i)=>x.value=[1,1,2,0][i]);draw();};draw();
 }
-function spectralLab(mount){
- mount.innerHTML=`<div class="widget"><div class="ctrl"><label for="eg-angle">旋转θ <input id="eg-angle" type="range" min="0" max="180" value="30"></label><label for="eg-a">λ₁ <input id="eg-a" type="number" min="-3" max="3" value="2"></label><label for="eg-b">λ₂ <input id="eg-b" type="number" min="-3" max="3" value="1"></label><button class="btn" id="eg-repeat">重特征值</button></div><div id="eg-svg"></div><p class="readout" id="eg-out" aria-live="polite"></p><p class="small muted">A=Q diag(λ₁,λ₂) Qᵀ。紫线与绿线是两条单位特征方向；浅色曲线是单位圆经过A后的像，允许负特征值及退化。重特征值时矩阵为λI，特征方向不唯一。</p></div>`;
- const angle=mount.querySelector('#eg-angle'),ai=mount.querySelector('#eg-a'),bi=mount.querySelector('#eg-b');
- function draw(){const a=Number(ai.value),b=Number(bi.value),out=mount.querySelector('#eg-out'),svg=mount.querySelector('#eg-svg');if(ai.value===''||bi.value===''||![a,b].every(Number.isFinite)||Math.abs(a)>3||Math.abs(b)>3){out.textContent='特征值请输入−3到3的有限实数。';svg.textContent='';return;}const th=+angle.value*Math.PI/180,c=Math.cos(th),s=Math.sin(th),A=a*c*c+b*s*s,B=(a-b)*c*s,D=a*s*s+b*c*c,X=x=>200+45*x,Y=y=>200-45*y;const pts=Array.from({length:181},(_,i)=>{const t=i*Math.PI/90,x=Math.cos(t),y=Math.sin(t);return X(A*x+B*y)+','+Y(B*x+D*y);}).join(' ');svg.innerHTML=`<svg viewBox="0 0 400 400" style="width:100%;max-width:400px" role="img" aria-label="实对称矩阵的特征方向"><path d="M20 200H380M200 20V380" stroke="var(--line)"/><polyline points="${pts}" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M${X(-c)} ${Y(-s)}L${X(c)} ${Y(s)}" stroke="var(--accent)" stroke-width="4"/><path d="M${X(s)} ${Y(-c)}L${X(-s)} ${Y(c)}" stroke="var(--good)" stroke-width="4"/></svg>`;out.textContent=`θ=${angle.value}°；A=[${A.toFixed(4)}, ${B.toFixed(4)}; ${B.toFixed(4)}, ${D.toFixed(4)}]；迹=${(a+b).toFixed(4)}，行列式=${(a*b).toFixed(4)}。${a===b?'重根：任何标准正交基都是特征基。':'两条特征方向正交。'}`;}
- angle.oninput=draw;ai.oninput=draw;bi.oninput=draw;mount.querySelector('#eg-repeat').onclick=()=>{bi.value=ai.value;draw();};draw();
+function laArrow(x1,y1,x2,y2,col,w=3,label='',lx=0,ly=0){
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
+ if(len<2)return `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4" fill="${col}"/>${label?`<text x="${(x1+lx+6).toFixed(1)}" y="${(y1+ly-6).toFixed(1)}" fill="${col}" font-size="12" font-weight="700">${label}</text>`:''}`;
+ const ux=dx/len,uy=dy/len,ah=Math.min(10,len*0.35),aw=ah*0.52;
+ const bx=x2-ux*ah,by=y2-uy*ah;
+ const p1=`${x2.toFixed(1)},${y2.toFixed(1)}`,p2=`${(bx-uy*aw).toFixed(1)},${(by+ux*aw).toFixed(1)}`,p3=`${(bx+uy*aw).toFixed(1)},${(by-ux*aw).toFixed(1)}`;
+ return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${p1} ${p2} ${p3}" fill="${col}"/>${label?`<text x="${(x2+ux*10+lx).toFixed(1)}" y="${(y2+uy*10+ly+4).toFixed(1)}" fill="${col}" font-size="12" font-weight="700" text-anchor="middle">${label}</text>`:''}`;
 }
+function laEase(t){return t<=0?0:t>=1?1:t*t*(3-2*t);}
+function laMat2Mul(A,B){return [A[0]*B[0]+A[1]*B[2],A[0]*B[1]+A[1]*B[3],A[2]*B[0]+A[3]*B[2],A[2]*B[1]+A[3]*B[3]];}
+function laMat2Inv(A){const d=A[0]*A[3]-A[1]*A[2];return Math.abs(d)<1e-9?null:[A[3]/d,-A[1]/d,-A[2]/d,A[0]/d];}
+function laMat2Str(A){const f=x=>(Math.abs(x)<5e-4?0:x).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');return `[${f(A[0])}, ${f(A[1])}; ${f(A[2])}, ${f(A[3])}]`;}
+function laEigSym2(a,b,c){const tr=a+c,diff=a-c,r=Math.hypot(diff,2*b);return [(tr+r)/2,(tr-r)/2];}
+
+function transformAnimLab(mount){
+ const sq3=Math.sqrt(3);
+ const T30=[sq3/2,-0.5,0.5,sq3/2],R60=[-0.5,sq3/2,sq3/2,0.5];
+ const presets={
+  rot60:{name:'旋转 60°',m:[0.5,-sq3/2,sq3/2,0.5],mode:'rot',ang:Math.PI/3,desc:'刚体旋转：整张网格绕原点转 60°，长度、夹角与面积全不变（det = +1）。'},
+  refl:{name:'关于 y=x 反射',m:[0,1,1,0],mode:'lin',desc:'镜面反射：紫(e₁)与绿(e₂)互换位置，单位正方形翻转，定向反号（det = −1）。'},
+  shear:{name:'水平剪切',m:[1,1,0,1],mode:'lin',desc:'水平剪切：e₁ 不动，e₂ 歪到 (1,1)，正方形拉成等面积平行四边形（det = 1）。'},
+  rank1:{name:'压扁成直线(核≠0)',m:[1,1,1,1],mode:'lin',rank1:true,desc:'秩 1 退化：整张平面被压成橙色直线 y=x（像 Im T），红虚线 x+y=0 上的红点全部塌回原点（核 ker T）。'},
+  compRT:{name:'复合：先转30°再反射(RT)',m:laMat2Mul(R60,T30),mode:'compRT',desc:'两步复合：0→0.5 先转 30°(T)，0.5→1 再关于 y=√3 x 反射(R)；合起来正好是关于 y=x 反射！'},
+  compTR:{name:'复合：先反射再转30°(TR)',m:laMat2Mul(T30,R60),mode:'compTR',desc:'顺序反过来：0→0.5 先反射(R)，0.5→1 再转 30°(T)；最终位置与 RT 完全不同（复合不交换）！'}
+ };
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜线性变换：网格变形、核像塌缩与复合顺序</b><span class="small muted">矩阵两列 = e₁(紫)、e₂(绿)的新位置</span></div><div class="anim-pills" id="ta-presets">${Object.entries(presets).map(([k,p])=>`<button class="btn${k==='rot60'?' active':''}" data-p="${k}" type="button">${p.name}</button>`).join('')}</div><div class="ctrl"><button class="btn primary" id="ta-play" type="button">播放</button><button class="btn" id="ta-replay" type="button">重播</button><label for="ta-t">进度 t <input id="ta-t" type="range" min="0" max="1" step="0.01" value="0"></label></div><div class="ctrl">${[['a',0.5],['b',-0.87],['c',0.87],['d',0.5]].map(([k,v])=>`<label for="ta-${k}">${k} <input id="ta-${k}" type="number" step="0.1" min="-3" max="3" value="${v}" style="width:68px"></label>`).join('')}</div><div id="ta-svg"></div><p class="readout" id="ta-out" aria-live="polite"></p><p class="small muted" id="ta-desc"></p></div>`;
+ const sl=mount.querySelector('#ta-t'),playBtn=mount.querySelector('#ta-play'),out=mount.querySelector('#ta-out'),descEl=mount.querySelector('#ta-desc'),svgBox=mount.querySelector('#ta-svg');
+ const ins=['a','b','c','d'].map(k=>mount.querySelector('#ta-'+k));
+ let curKey='rot60',playing=false,rafId=0,lastTs=0;
+ function getCurM(t){
+  const p=presets[curKey];
+  if(curKey!=='custom'&&p){
+   if(p.mode==='rot'){const a=p.ang*laEase(t),c=Math.cos(a),s=Math.sin(a);return [c,-s,s,c];}
+   if(p.mode==='compRT'){
+    if(t<=0.5){const a=(Math.PI/6)*laEase(t*2),c=Math.cos(a),s=Math.sin(a);return [c,-s,s,c];}
+    const u=laEase((t-0.5)*2),L=[1+u*(R60[0]-1),u*R60[1],u*R60[2],1+u*(R60[3]-1)];return laMat2Mul(L,T30);
+   }
+   if(p.mode==='compTR'){
+    if(t<=0.5){const u=laEase(t*2);return [1+u*(R60[0]-1),u*R60[1],u*R60[2],1+u*(R60[3]-1)];}
+    const a=(Math.PI/6)*laEase((t-0.5)*2),c=Math.cos(a),s=Math.sin(a);return laMat2Mul([c,-s,s,c],R60);
+   }
+  }
+  const target=ins.map(x=>Number(x.value)||0),u=laEase(t);
+  return [1+u*(target[0]-1),u*target[1],u*target[2],1+u*(target[3]-1)];
+ }
+ function draw(){
+  const t=+sl.value,M=getCurM(t),tgt=curKey!=='custom'?presets[curKey].m:ins.map(x=>Number(x.value)||0);
+  const det=tgt[0]*tgt[3]-tgt[1]*tgt[2],detNow=M[0]*M[3]-M[1]*M[2];
+  const X=x=>200+x*52,Y=y=>180-y*52;
+  const pt=(x,y)=>[M[0]*x+M[1]*y,M[2]*x+M[3]*y];
+  let refGrid='',dynGrid='';
+  for(let k=-3;k<=3;k++){
+   refGrid+=`<line x1="${X(k)}" y1="${Y(-3)}" x2="${X(k)}" y2="${Y(3)}" stroke="var(--line)" stroke-width="${k===0?1.6:0.8}" opacity="0.65"/>`;
+   refGrid+=`<line x1="${X(-3)}" y1="${Y(k)}" x2="${X(3)}" y2="${Y(k)}" stroke="var(--line)" stroke-width="${k===0?1.6:0.8}" opacity="0.65"/>`;
+   const a1=pt(k,-3),a2=pt(k,3),b1=pt(-3,k),b2=pt(3,k);
+   dynGrid+=`<line x1="${X(a1[0]).toFixed(1)}" y1="${Y(a1[1]).toFixed(1)}" x2="${X(a2[0]).toFixed(1)}" y2="${Y(a2[1]).toFixed(1)}" stroke="var(--accent)" stroke-width="${k===0?1.5:0.9}" opacity="${k===0?0.45:0.24}"/>`;
+   dynGrid+=`<line x1="${X(b1[0]).toFixed(1)}" y1="${Y(b1[1]).toFixed(1)}" x2="${X(b2[0]).toFixed(1)}" y2="${Y(b2[1]).toFixed(1)}" stroke="var(--accent)" stroke-width="${k===0?1.5:0.9}" opacity="${k===0?0.45:0.24}"/>`;
+  }
+  const sq=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>{const q=pt(x,y);return `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`;}).join(' ');
+  const e1=pt(1,0),e2=pt(0,1),v0=[1.2,0.8],vt=pt(v0[0],v0[1]);
+  let extra='';
+  if(curKey==='rank1'){
+   extra+=`<line x1="${X(-3)}" y1="${Y(-3)}" x2="${X(3)}" y2="${Y(3)}" stroke="var(--warn)" stroke-width="2.5" opacity="0.7"/>`;
+   extra+=`<line x1="${X(-2.5)}" y1="${Y(2.5)}" x2="${X(2.5)}" y2="${Y(-2.5)}" stroke="var(--bad)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+   [-2,-1,1,2].forEach(k=>{const q=pt(k,-k);extra+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="4.5" fill="var(--bad)"/>`;});
+   extra+=`<text x="16" y="24" fill="var(--bad)" font-size="11.5" font-weight="600">红虚线=核 ker T（红点塌回 0）</text><text x="16" y="40" fill="var(--warn)" font-size="11.5" font-weight="600">橙线=像 Im T（整张平面压到这里）</text>`;
+  }else if(curKey==='compRT'||curKey==='compTR'){
+   extra+=`<line x1="${X(-1.8)}" y1="${Y(-1.8*sq3)}" x2="${X(1.8)}" y2="${Y(1.8*sq3)}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+   extra+=`<text x="16" y="24" fill="var(--warn)" font-size="11.5" font-weight="600">当前阶段：${t<=0.5?(curKey==='compRT'?'① 正在旋转 30° (T)':'① 正在关于 y=√3x 反射 (R)'):(curKey==='compRT'?'② 再关于 y=√3x 反射 (R)':'② 再逆时针旋转 30° (T)')}</text>`;
+  }
+  svgBox.innerHTML=`<svg viewBox="0 0 400 360" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="线性变换网格动画">${refGrid}${dynGrid}${extra}<polygon points="${sq}" fill="${detNow<0?'var(--bad-soft)':'var(--accent-soft)'}" stroke="${detNow<0?'var(--bad)':'var(--accent)'}" stroke-width="1.6"/>${laArrow(X(0),Y(0),X(e1[0]),Y(e1[1]),'var(--accent)',3.5,'T(e₁)')}${laArrow(X(0),Y(0),X(e2[0]),Y(e2[1]),'var(--good)',3.5,'T(e₂)')}${laArrow(X(0),Y(0),X(vt[0]),Y(vt[1]),'var(--ink)',2.4,'v')}<circle cx="${X(v0[0])}" cy="${Y(v0[1])}" r="3.5" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/><text x="14" y="348" fill="var(--muted)" font-size="11.5">紫=第1列 T(e₁) · 绿=第2列 T(e₂) · 前景色=向量 v=(1.2,0.8) 的像</text></svg>`;
+  const rk=Math.abs(det)>1e-4?2:(tgt.some(x=>Math.abs(x)>1e-4)?1:0);
+  out.textContent=`目标矩阵 A=${laMat2Str(tgt)}；det A=${det.toFixed(2)}（面积×${Math.abs(det).toFixed(2)}${det<0?'，定向翻转':''}）；秩=${rk}，核维数=${2-rk}${rk===2?'（可逆）':'（不可逆，空间被压扁）'}。`;
+  descEl.textContent=curKey!=='custom'?presets[curKey].desc:'自定义矩阵：拖动进度 t 或点播放，看网格和正方形如何随矩阵两列变形。';
+ }
+ function stop(){playing=false;playBtn.textContent='播放';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  let nv=+sl.value+dt*(curKey.startsWith('comp')?0.36:0.55);
+  if(nv>=1){sl.value='1';draw();stop();return;}
+  sl.value=nv.toFixed(3);draw();rafId=requestAnimationFrame(tick);
+ }
+ function start(fromZero){if(fromZero)sl.value='0';playing=true;lastTs=0;playBtn.textContent='暂停';rafId=requestAnimationFrame(tick);}
+ playBtn.onclick=()=>{if(playing)stop();else start(+sl.value>=0.99);};
+ mount.querySelector('#ta-replay').onclick=()=>start(true);
+ sl.oninput=()=>{stop();draw();};
+ ins.forEach(inp=>inp.oninput=()=>{curKey='custom';mount.querySelectorAll('#ta-presets .btn').forEach(b=>b.classList.remove('active'));stop();sl.value='1';draw();});
+ mount.querySelectorAll('#ta-presets .btn').forEach(b=>b.onclick=()=>{
+  curKey=b.dataset.p;const m=presets[curKey].m;
+  ins.forEach((x,i)=>x.value=Number(m[i].toFixed(2)));
+  mount.querySelectorAll('#ta-presets .btn').forEach(x=>x.classList.toggle('active',x===b));
+  start(true);
+ });
+ draw();
+}
+
+function eigenScanLab(mount){
+ const c55=Math.cos(55*Math.PI/180),s55=Math.sin(55*Math.PI/180);
+ const presets={
+  sym:{name:'对称可对角化',m:[2,1,1,2],eigs:[{ang:45,lam:3},{ang:135,lam:1}],diag:'可对角化（2条正交特征线）',desc:'对称矩阵 [[2,1],[1,2]]：扫一圈找到两条互相垂直的特征方向：45° 拉长 3 倍，135° 保持 1 倍。'},
+  nonsym:{name:'一般可对角化(非垂直)',m:[2.5,0.5,0,1.5],eigs:[{ang:0,lam:2.5},{ang:116.565,lam:1.5}],diag:'可对角化（2条不垂直特征线）',desc:'矩阵 [[2.5,0.5],[0,1.5]]：特征值 2.5 与 1.5；两条特征线（0° 与 116.6°）不垂直但线性无关，仍可对角化！'},
+  shear:{name:'不可对角化剪切',m:[2,1,0,2],eigs:[{ang:0,lam:2}],diag:'不可对角化（代数重数2 > 几何重数1）',desc:'剪切矩阵 [[2,1],[0,2]]：λ=2 是二重根，但扫满 360° 只有 0° 水平方向不拐弯！凑不够 2 个无关特征向量。'},
+  rot:{name:'纯旋转(无实特征值)',m:[c55,-s55,s55,c55],eigs:[],diag:'实数域不可对角化（0条实特征线）',desc:'逆时针旋转 55°：紫色 Av 永远领先绿色 v 整整 55°，转一整圈从不重合 → 实数域没有特征向量！'}
+ };
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜特征向量扫描仪：转一圈找“不拐弯”的方向</b><span class="small muted">共线重合 = 特征向量</span></div><div class="anim-pills" id="es-presets">${Object.entries(presets).map(([k,p])=>`<button class="btn${k==='sym'?' active':''}" data-p="${k}" type="button">${p.name}</button>`).join('')}</div><div class="ctrl"><button class="btn primary" id="es-play" type="button">暂停扫描</button><button class="btn" id="es-snap" type="button">跳到特征方向</button><label for="es-phi">角度 φ <input id="es-phi" type="range" min="0" max="360" step="1" value="15"></label></div><div id="es-svg"></div><p class="readout" id="es-out" aria-live="polite"></p><p class="small muted" id="es-desc"></p></div>`;
+ const sl=mount.querySelector('#es-phi'),playBtn=mount.querySelector('#es-play'),out=mount.querySelector('#es-out'),descEl=mount.querySelector('#es-desc'),svgBox=mount.querySelector('#es-svg');
+ let cur='sym',playing=true,rafId=0,lastTs=0,eigIdx=0;
+ function draw(){
+  const p=presets[cur],M=p.m,phi=+sl.value*Math.PI/180,vx=Math.cos(phi),vy=Math.sin(phi);
+  const wx=M[0]*vx+M[1]*vy,wy=M[2]*vx+M[3]*vy,wlen=Math.hypot(wx,wy);
+  const cross=vx*wy-vy*wx,dot=vx*wx+vy*wy;
+  const sinA=wlen>1e-6?Math.abs(cross)/wlen:0;
+  const hit=wlen>1e-6&&sinA<0.055;
+  const angDeg=wlen>1e-6?(Math.acos(Math.max(-1,Math.min(1,dot/wlen)))*180/Math.PI):0;
+  const X=x=>200+x*50,Y=y=>180-y*50;
+  const ell=Array.from({length:121},(_,i)=>{const a=i*Math.PI/60,cx=Math.cos(a),cy=Math.sin(a);return `${X(M[0]*cx+M[1]*cy).toFixed(1)},${Y(M[2]*cx+M[3]*cy).toFixed(1)}`;}).join(' ');
+  const eigLines=p.eigs.map(e=>{const a=e.ang*Math.PI/180,cx=Math.cos(a)*3.1,cy=Math.sin(a)*3.1;return `<line x1="${X(-cx).toFixed(1)}" y1="${Y(-cy).toFixed(1)}" x2="${X(cx).toFixed(1)}" y2="${Y(cy).toFixed(1)}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>`;}).join('');
+  const ring=hit?`<circle cx="${X(wx).toFixed(1)}" cy="${Y(wy).toFixed(1)}" r="12" fill="none" stroke="var(--warn)" stroke-width="2.5"/>`:'';
+  svgBox.innerHTML=`<svg viewBox="0 0 400 360" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="特征向量扫描动画"><path d="M20 180H380M200 20V340" stroke="var(--line)"/><circle cx="200" cy="180" r="50" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><polyline points="${ell}" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.4"/>${eigLines}${laArrow(200,180,X(wx),Y(wy),hit?'var(--warn)':'var(--accent)',3.5,'Av')}${laArrow(200,180,X(vx),Y(vy),'var(--good)',3.5,'v')}${ring}${hit?`<text x="200" y="26" fill="var(--warn)" font-size="13" font-weight="700" text-anchor="middle">命中特征方向！Av 与 v 共线，λ ≈ ${dot.toFixed(2)}</text>`:`<text x="200" y="26" fill="var(--muted)" font-size="12" text-anchor="middle">当前 v 与 Av 夹角：${angDeg.toFixed(1)}°（不共线，被转弯了）</text>`}<text x="14" y="348" fill="var(--muted)" font-size="11.5">绿=单位向量 v · 紫=像 Av · 黄虚线=特征直线</text></svg>`;
+  out.textContent=`A=${laMat2Str(M)}；${p.diag}；当前 φ=${Math.round(+sl.value)}°，${hit?`共线！特征值 λ ≈ ${dot.toFixed(2)}`:`v 与 Av 偏转 ${angDeg.toFixed(1)}°`}。`;
+  descEl.textContent=p.desc;
+ }
+ function stop(){playing=false;playBtn.textContent='继续扫描';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  const nv=(+sl.value+dt*42)%360;
+  sl.value=nv.toFixed(1);draw();rafId=requestAnimationFrame(tick);
+ }
+ playBtn.onclick=()=>{if(playing)stop();else{playing=true;lastTs=0;playBtn.textContent='暂停扫描';rafId=requestAnimationFrame(tick);}};
+ mount.querySelector('#es-snap').onclick=()=>{
+  const eigs=presets[cur].eigs;if(!eigs.length){stop();draw();return;}
+  stop();sl.value=String(Math.round(eigs[eigIdx%eigs.length].ang));eigIdx++;draw();
+ };
+ sl.oninput=()=>{stop();draw();};
+ mount.querySelectorAll('#es-presets .btn').forEach(b=>b.onclick=()=>{
+  cur=b.dataset.p;eigIdx=0;mount.querySelectorAll('#es-presets .btn').forEach(x=>x.classList.toggle('active',x===b));draw();
+ });
+ draw();rafId=requestAnimationFrame(tick);
+}
+
+function similarityAnimLab(mount){
+ const invS2=1/Math.SQRT2;
+ const presets={
+  symPos:{name:'对称正特征值 (λ=2,1)',A:[1.5,0.5,0.5,1.5],P:[invS2,-invS2,invS2,invS2],Pinv:[invS2,invS2,-invS2,invS2],lams:[2,1],rot:Math.PI/4,desc:'A = P·diag(2,1)·P⁻¹：先逆时针转 −45° 把特征轴摆正，再沿横轴拉 2 倍、纵轴保持 1 倍，最后转回 +45°！'},
+  flip:{name:'含负特征值翻转 (λ=1.5,−1)',A:[0.25,1.25,1.25,0.25],P:[invS2,-invS2,invS2,invS2],Pinv:[invS2,invS2,-invS2,invS2],lams:[1.5,-1],rot:Math.PI/4,desc:'λ₂=−1：换到特征基后纵轴乘 (−1)^k，奇次幂翻面、偶次幂翻回来，一眼看懂矩阵幂 A^k！'},
+  skew:{name:'非对称斜特征基 (λ=2,1)',A:[2,-0.5,0,1],P:[1,1,0,2],Pinv:[1,-0.5,0,0.5],lams:[2,1],rot:null,desc:'非对称矩阵 [[2,−0.5],[0,1]]：特征基不垂直，但 P⁻¹ 把斜基拉成直角轴后，中间同样只剩对角缩放 D^k！'}
+ };
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜相似变换 D=P⁻¹AP 与矩阵幂 Aᵏ=PDᵏP⁻¹ 三步拆解</b><span class="small muted">换坐标系 → 简单缩放 → 换回原坐标</span></div><div class="anim-pills" id="sm-presets">${Object.entries(presets).map(([k,p])=>`<button class="btn${k==='symPos'?' active':''}" data-p="${k}" type="button">${p.name}</button>`).join('')}</div><div class="ctrl"><button class="btn primary" id="sm-play" type="button">播放三步</button><label for="sm-k">幂次 k <select id="sm-k"><option value="1" selected>k = 1（即 A）</option><option value="2">k = 2（即 A²）</option><option value="3">k = 3（即 A³）</option></select></label><label for="sm-s">进度 <input id="sm-s" type="range" min="0" max="3" step="0.02" value="0"></label></div><div class="anim-stage" id="sm-stage"><span>① P⁻¹ 换到特征基</span><span>② Dᵏ 沿轴独立缩放</span><span>③ P 换回原坐标系</span></div><div id="sm-svg"></div><div class="anim-cmp" id="sm-cmp"></div><p class="small muted" id="sm-desc"></p></div>`;
+ const sl=mount.querySelector('#sm-s'),kSel=mount.querySelector('#sm-k'),playBtn=mount.querySelector('#sm-play'),svgBox=mount.querySelector('#sm-svg'),cmpBox=mount.querySelector('#sm-cmp'),descEl=mount.querySelector('#sm-desc');
+ const stages=[...mount.querySelectorAll('#sm-stage span')];
+ let cur='symPos',playing=false,rafId=0,lastTs=0;
+ function rotM(a){const c=Math.cos(a),s=Math.sin(a);return [c,-s,s,c];}
+ function interpM(A,B,u){return [A[0]+u*(B[0]-A[0]),A[1]+u*(B[1]-A[1]),A[2]+u*(B[2]-A[2]),A[3]+u*(B[3]-A[3])];}
+ function draw(){
+  const p=presets[cur],k=+kSel.value,s=+sl.value;
+  const d1=Math.pow(p.lams[0],k),d2=Math.pow(p.lams[1],k),Dk=[d1,0,0,d2];
+  const Ak=laMat2Mul(p.P,laMat2Mul(Dk,p.Pinv));
+  let M,stIdx=0;
+  if(s<=1){stIdx=0;const u=laEase(s);M=p.rot!=null?rotM(-p.rot*u):interpM([1,0,0,1],p.Pinv,u);}
+  else if(s<=2){stIdx=1;const u=laEase(s-1);M=laMat2Mul([1+u*(d1-1),0,0,1+u*(d2-1)],p.Pinv);}
+  else{stIdx=2;const u=laEase(s-2);const L=p.rot!=null?rotM(p.rot*u):interpM([1,0,0,1],p.P,u);M=laMat2Mul(L,laMat2Mul(Dk,p.Pinv));}
+  stages.forEach((el,i)=>el.classList.toggle('on',i===stIdx));
+  const maxC=Math.max(2.5,Math.abs(d1),Math.abs(d2))+0.6,sc=145/maxC;
+  const X=x=>200+x*sc,Y=y=>180-y*sc;
+  const pt=(Mat,x,y)=>[Mat[0]*x+Mat[1]*y,Mat[2]*x+Mat[3]*y];
+  const ghost=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>{const q=pt(Ak,x,y);return `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`;}).join(' ');
+  const curSq=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>{const q=pt(M,x,y);return `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`;}).join(' ');
+  const v0=[1,0.5],vt=pt(M,v0[0],v0[1]),vg=pt(Ak,v0[0],v0[1]);
+  const e1=pt(M,1,0),e2=pt(M,0,1);
+  let grid='';
+  for(let g=-2;g<=2;g++){
+   const a1=pt(M,g,-2),a2=pt(M,g,2),b1=pt(M,-2,g),b2=pt(M,2,g);
+   grid+=`<line x1="${X(a1[0]).toFixed(1)}" y1="${Y(a1[1]).toFixed(1)}" x2="${X(a2[0]).toFixed(1)}" y2="${Y(a2[1]).toFixed(1)}" stroke="var(--accent)" stroke-width="0.9" opacity="0.22"/>`;
+   grid+=`<line x1="${X(b1[0]).toFixed(1)}" y1="${Y(b1[1]).toFixed(1)}" x2="${X(b2[0]).toFixed(1)}" y2="${Y(b2[1]).toFixed(1)}" stroke="var(--accent)" stroke-width="0.9" opacity="0.22"/>`;
+  }
+  svgBox.innerHTML=`<svg viewBox="0 0 400 360" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="相似变换三步动画"><path d="M20 180H380M200 20V340" stroke="var(--line)"/>${grid}<polygon points="${ghost}" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4"/><polygon points="${curSq}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>${laArrow(200,180,X(e1[0]),Y(e1[1]),'var(--accent)',3,'e₁')}${laArrow(200,180,X(e2[0]),Y(e2[1]),'var(--good)',3,'e₂')}${laArrow(200,180,X(vt[0]),Y(vt[1]),'var(--ink)',2.5,'v')}<circle cx="${X(vg[0]).toFixed(1)}" cy="${Y(vg[1]).toFixed(1)}" r="5" fill="none" stroke="var(--warn)" stroke-width="2"/><text x="14" y="348" fill="var(--muted)" font-size="11.5">黄虚线框=直接算 A${k===1?'':k===2?'²':'³'} 的目标（第 3 步结束时严丝合缝重合）</text></svg>`;
+  const trA=p.A[0]+p.A[3],detA=p.A[0]*p.A[3]-p.A[1]*p.A[2];
+  cmpBox.innerHTML=`<div class="anim-box"><h5>原矩阵 A（与 A${k===1?'':k===2?'²':'³'}）</h5><div>A = ${laMat2Str(p.A)}</div><div>tr(A) = ${trA.toFixed(2)} · det(A) = ${detA.toFixed(2)}</div><div>特征值：${p.lams[0]}, ${p.lams[1]}</div></div><div class="anim-box"><h5>相似对角阵 D = P⁻¹AP</h5><div>D = diag(${p.lams[0]}, ${p.lams[1]})，D${k===1?'':k===2?'²':'³'} = diag(${d1.toFixed(2)}, ${d2.toFixed(2)})</div><div>tr(D) = ${(p.lams[0]+p.lams[1]).toFixed(2)} · det(D) = ${(p.lams[0]*p.lams[1]).toFixed(2)}</div><div><b>相似不变量完全相等！</b></div></div>`;
+  descEl.textContent=p.desc;
+ }
+ function stop(){playing=false;playBtn.textContent='播放三步';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  const nv=+sl.value+dt*0.72;
+  if(nv>=3){sl.value='3';draw();stop();return;}
+  sl.value=nv.toFixed(2);draw();rafId=requestAnimationFrame(tick);
+ }
+ function start(){sl.value='0';playing=true;lastTs=0;playBtn.textContent='暂停';rafId=requestAnimationFrame(tick);}
+ playBtn.onclick=()=>{if(playing)stop();else if(+sl.value>=2.98)start();else{playing=true;lastTs=0;playBtn.textContent='暂停';rafId=requestAnimationFrame(tick);}};
+ sl.oninput=()=>{stop();draw();};kSel.onchange=()=>{stop();draw();};
+ mount.querySelectorAll('#sm-presets .btn').forEach(b=>b.onclick=()=>{cur=b.dataset.p;mount.querySelectorAll('#sm-presets .btn').forEach(x=>x.classList.toggle('active',x===b));start();});
+ draw();
+}
+
+function spectralLab(mount){
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜实对称正交对角化：A = Q Λ Qᵀ（纯刚体旋转拆解）</b></div><div class="ctrl"><label for="eg-angle">旋转θ <input id="eg-angle" type="range" min="0" max="180" value="35"></label><label for="eg-a">λ₁ <input id="eg-a" type="number" min="-3" max="3" step="0.5" value="2"></label><label for="eg-b">λ₂ <input id="eg-b" type="number" min="-3" max="3" step="0.5" value="0.8"></label><button class="btn" id="eg-repeat" type="button">重特征值</button><button class="btn primary" id="eg-play" type="button">播放 Qᵀ→Λ→Q</button></div><div class="anim-stage" id="eg-stage"><span>① Qᵀ 刚体转正</span><span>② Λ 沿坐标轴缩放</span><span>③ Q 刚体转回</span></div><div id="eg-svg"></div><p class="readout" id="eg-out" aria-live="polite"></p><p class="small muted">实对称矩阵的特征方向永远正交！所以只需刚体旋转 Qᵀ 转正 → 沿轴缩放 λ₁,λ₂ → 刚体旋转 Q 转回，全程不需要任何歪斜剪切。</p></div>`;
+ const angle=mount.querySelector('#eg-angle'),ai=mount.querySelector('#eg-a'),bi=mount.querySelector('#eg-b'),playBtn=mount.querySelector('#eg-play');
+ const stages=[...mount.querySelectorAll('#eg-stage span')];
+ let animS=3,playing=false,rafId=0,lastTs=0;
+ function rotM(r){const c=Math.cos(r),s=Math.sin(r);return [c,-s,s,c];}
+ function draw(){
+  const a=Number(ai.value),b=Number(bi.value),out=mount.querySelector('#eg-out'),svg=mount.querySelector('#eg-svg');
+  if(ai.value===''||bi.value===''||![a,b].every(Number.isFinite)||Math.abs(a)>3||Math.abs(b)>3){out.textContent='特征值请输入−3到3的有限实数。';svg.textContent='';return;}
+  const th=+angle.value*Math.PI/180,c=Math.cos(th),s=Math.sin(th),A=a*c*c+b*s*s,B=(a-b)*c*s,D=a*s*s+b*c*c;
+  let M,st=-1;
+  if(animS<1){st=0;M=rotM(-th*laEase(animS));}
+  else if(animS<2){st=1;const u=laEase(animS-1);M=laMat2Mul([1+u*(a-1),0,0,1+u*(b-1)],rotM(-th));}
+  else if(animS<3){st=2;M=laMat2Mul(rotM(th*laEase(animS-2)),laMat2Mul([a,0,0,b],rotM(-th)));}
+  else{st=2;M=[A,B,B,D];}
+  stages.forEach((el,i)=>el.classList.toggle('on',playing&&i===st));
+  const X=x=>200+48*x,Y=y=>180-48*y;
+  const pts=Array.from({length:121},(_,i)=>{const t=i*Math.PI/60,x=Math.cos(t),y=Math.sin(t);return `${X(M[0]*x+M[1]*y).toFixed(1)},${Y(M[2]*x+M[3]*y).toFixed(1)}`;}).join(' ');
+  const q1=[M[0]*c+M[1]*s,M[2]*c+M[3]*s],q2=[M[0]*(-s)+M[1]*c,M[2]*(-s)+M[3]*c];
+  svg.innerHTML=`<svg viewBox="0 0 400 360" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="实对称矩阵正交对角化动画"><path d="M20 180H380M200 20V340" stroke="var(--line)"/><circle cx="200" cy="180" r="48" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><polyline points="${pts}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/><path d="M${X(-c*2.8)} ${Y(-s*2.8)}L${X(c*2.8)} ${Y(s*2.8)}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/><path d="M${X(s*2.8)} ${Y(-c*2.8)}L${X(-s*2.8)} ${Y(c*2.8)}" stroke="var(--good)" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/>${laArrow(200,180,X(q1[0]),Y(q1[1]),'var(--accent)',3.5,'q₁')}${laArrow(200,180,X(q2[0]),Y(q2[1]),'var(--good)',3.5,'q₂')}<text x="14" y="348" fill="var(--muted)" font-size="11.5">紫/绿虚线=正交特征轴 · 实心椭圆=单位圆经当前步骤后的像</text></svg>`;
+  out.textContent=`θ=${angle.value}°；A=[${A.toFixed(2)}, ${B.toFixed(2)}; ${B.toFixed(2)}, ${D.toFixed(2)}]；迹=${(a+b).toFixed(2)}，行列式=${(a*b).toFixed(2)}。${a===b?'重根：任何标准正交基都是特征基。':'两条特征方向始终保持 90° 正交。'}`;
+ }
+ function stop(){playing=false;playBtn.textContent='播放 Qᵀ→Λ→Q';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  animS+=dt*0.75;
+  if(animS>=3){animS=3;draw();stop();return;}
+  draw();rafId=requestAnimationFrame(tick);
+ }
+ playBtn.onclick=()=>{if(playing)stop();else{animS=0;playing=true;lastTs=0;playBtn.textContent='暂停';rafId=requestAnimationFrame(tick);}};
+ angle.oninput=()=>{stop();animS=3;draw();};ai.oninput=()=>{stop();animS=3;draw();};bi.oninput=()=>{stop();animS=3;draw();};
+ mount.querySelector('#eg-repeat').onclick=()=>{stop();animS=3;bi.value=ai.value;draw();};draw();
+}
+
+function congruenceQuadLab(mount){
+ const presets={
+  ellipse:{name:'倾斜椭圆 x²+2xy+3y²',A:[1,1,1,3],C:[1,-1,0,1],orthAng:-Math.PI/8,label:'正定 (p=2, q=0, r=0)',alg:'配方法：x²+2xy+3y² = (x+y)²+2y² → 令 u=x+y, v=y（即 x=u−v, y=v）。'},
+  hyperbola:{name:'无平方项 2xy (双曲线)',A:[0,1,1,0],C:[1,-1,1,1],orthAng:Math.PI/4,label:'不定 (p=1, q=1, r=0)',alg:'配方法：令 x=u−v, y=u+v，代入得 2(u−v)(u+v) = 2u²−2v²。'},
+  trough:{name:'退化水槽 x²+2xy+y²',A:[1,1,1,1],C:[1,-1,0,1],orthAng:Math.PI/4,label:'半正定 (p=1, q=0, r=1)',alg:'配方法：(x+y)² → 令 u=x+y, v=y，化为 u²+0·v²（零项代表贴地方向）。'}
+ };
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜合同 CᵀAC vs 相似 C⁻¹AC ＋ 配方化标准形</b><span class="small muted">亲眼看懂合同与相似的区别</span></div><div class="anim-pills" id="cq-presets">${Object.entries(presets).map(([k,p])=>`<button class="btn${k==='ellipse'?' active':''}" data-p="${k}" type="button">${p.name}</button>`).join('')}</div><div class="anim-pills" id="cq-mode"><button class="btn active" data-m="cong" type="button">普通配方法（只合同 CᵀAC，不相似）</button><button class="btn" data-m="orth" type="button">正交旋转（QᵀAQ = Q⁻¹AQ，二合一）</button></div><div class="ctrl"><button class="btn primary" id="cq-play" type="button">播放化标准形</button><label for="cq-t">变形进度 t <input id="cq-t" type="range" min="0" max="1" step="0.01" value="0"></label></div><div id="cq-svg"></div><div class="anim-cmp" id="cq-cmp"></div><p class="small muted" id="cq-desc"></p></div>`;
+ const sl=mount.querySelector('#cq-t'),playBtn=mount.querySelector('#cq-play'),svgBox=mount.querySelector('#cq-svg'),cmpBox=mount.querySelector('#cq-cmp'),descEl=mount.querySelector('#cq-desc');
+ let cur='ellipse',mode='cong',playing=false,rafId=0,lastTs=0;
+ function curC(t){
+  const p=presets[cur],u=laEase(t);
+  if(mode==='orth'){const a=p.orthAng*u,c=Math.cos(a),s=Math.sin(a);return [c,-s,s,c];}
+  const C=p.C;return [1+u*(C[0]-1),u*C[1],u*C[2],1+u*(C[3]-1)];
+ }
+ function drawConic(B,val,col){
+  const X=x=>200+x*68,Y=y=>180-y*68,a=B[0],b=B[1],c=B[3];
+  const eigs=laEigSym2(a,b,c),l1=eigs[0],l2=eigs[1];
+  const th=Math.abs(b)<1e-9?(a>=c?0:Math.PI/2):0.5*Math.atan2(2*b,a-c);
+  const ct=Math.cos(th),st=Math.sin(th);
+  const toXY=(u,v)=>[X(ct*u-st*v),Y(st*u+ct*v)];
+  let out='';
+  if(val===0){
+   if(l1>1e-5&&l2<-1e-5){
+    const s=Math.sqrt(-l1/l2);
+    [s,-s].forEach(k=>{const p1=toXY(-2.6,-2.6*k),p2=toXY(2.6,2.6*k);out+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 4"/>`;});
+   }else if(l1>1e-5&&Math.abs(l2)<=1e-5){
+    const p1=toXY(0,-2.6),p2=toXY(0,2.6);out+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${col}" stroke-width="2" stroke-dasharray="5 4"/>`;
+   }
+   return out;
+  }
+  const s1=l1/val,s2=l2/val;
+  if(s1>1e-5&&s2>1e-5){
+   const rx=1/Math.sqrt(s1),ry=1/Math.sqrt(s2);
+   const pts=Array.from({length:97},(_,i)=>{const w=i*Math.PI/48,p=toXY(rx*Math.cos(w),ry*Math.sin(w));return `${p[0].toFixed(1)},${p[1].toFixed(1)}`;}).join(' ');
+   out+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+  }else if(s1>1e-5&&s2<-1e-5){
+   const rx=1/Math.sqrt(s1),ry=1/Math.sqrt(-s2);
+   [1,-1].forEach(sg=>{
+    const pts=Array.from({length:61},(_,i)=>{const w=(i-30)*0.075,p=toXY(sg*rx*Math.cosh(w),ry*Math.sinh(w));return `${p[0].toFixed(1)},${p[1].toFixed(1)}`;}).join(' ');
+    out+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+   });
+  }else if(s1<-1e-5&&s2>1e-5){
+   const rx=1/Math.sqrt(-s1),ry=1/Math.sqrt(s2);
+   [1,-1].forEach(sg=>{
+    const pts=Array.from({length:61},(_,i)=>{const w=(i-30)*0.075,p=toXY(rx*Math.sinh(w),sg*ry*Math.cosh(w));return `${p[0].toFixed(1)},${p[1].toFixed(1)}`;}).join(' ');
+    out+=`<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+   });
+  }else if(s1>1e-5&&Math.abs(s2)<=1e-5){
+   const rx=1/Math.sqrt(s1);
+   [rx,-rx].forEach(u=>{const p1=toXY(u,-2.6),p2=toXY(u,2.6);out+=`<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${col}" stroke-width="2.6"/>`;});
+  }
+  return out;
+ }
+ function draw(){
+  const p=presets[cur],t=+sl.value,C=curC(t),Ct=[C[0],C[2],C[1],C[3]];
+  const B=laMat2Mul(Ct,laMat2Mul(p.A,C));
+  const Cinv=laMat2Inv(C),S=Cinv?laMat2Mul(Cinv,laMat2Mul(p.A,C)):p.A;
+  const origE=laEigSym2(p.A[0],p.A[1],p.A[3]),nowE=laEigSym2(B[0],B[1],B[3]);
+  const pos=nowE.filter(v=>v>1e-4).length,neg=nowE.filter(v=>v<-1e-4).length,zer=2-pos-neg;
+  const X=x=>200+x*68,Y=y=>180-y*68;
+  let dots='';
+  for(let gx=-2.2;gx<=2.21;gx+=0.36)for(let gy=-2.0;gy<=2.01;gy+=0.36){
+   const q=B[0]*gx*gx+2*B[1]*gx*gy+B[3]*gy*gy;
+   if(Math.abs(q)>0.06)dots+=`<circle cx="${X(gx).toFixed(1)}" cy="${Y(gy).toFixed(1)}" r="2.2" fill="${q>0?'var(--accent)':'var(--bad)'}" opacity="${Math.min(0.45,0.12+Math.abs(q)*0.08).toFixed(2)}"/>`;
+  }
+  svgBox.innerHTML=`<svg viewBox="0 0 400 360" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="合同与二次型标准形变形动画"><path d="M20 180H380M200 20V340" stroke="var(--line)"/>${dots}${drawConic(B,0,'var(--muted)')}${drawConic(B,1,'var(--accent)')}${drawConic(B,-1,'var(--bad)')}<text x="14" y="24" fill="var(--ink)" font-size="12" font-weight="600">当前二次型：${B[0].toFixed(2)}u² ${B[1]>=0?'+':'−'} ${Math.abs(2*B[1]).toFixed(2)}uv ${B[3]>=0?'+':'−'} ${Math.abs(B[3]).toFixed(2)}v²</text><text x="14" y="348" fill="var(--muted)" font-size="11.5">紫线 q=+1（正区） · 红线 q=−1（负区） · 灰虚线 q=0</text></svg>`;
+  const CtC=laMat2Mul(Ct,C),orthOk=Math.abs(CtC[0]-1)<1e-3&&Math.abs(CtC[3]-1)<1e-3&&Math.abs(CtC[1])<1e-3&&Math.abs(CtC[2])<1e-3,symOk=Math.abs(S[1]-S[2])<1e-3;
+  const cmpMsg=orthOk?'<b>C 是正交阵（Cᵀ=C⁻¹），合同与相似二合一！</b>特征值丝毫不变，形状只旋转不变形。':symOk?'<b>C 非正交（缩放了长度，Cᵀ≠C⁻¹）：</b>C⁻¹AC 虽仍对称且保特征值，但合同 CᵀAC 系数已变，只保惯性不保特征值！':'<b>C 非正交：C⁻¹AC 已不对称！</b>特征值虽不变，但不能当二次型矩阵；配方只保惯性不保特征值。';
+  cmpBox.innerHTML=`<div class="anim-box"><h5>合同 CᵀAC（二次型换坐标）</h5><div>CᵀAC = ${laMat2Str(B)}</div><div>原特征值：${origE[0].toFixed(2)}, ${origE[1].toFixed(2)} → 现特征值：<b>${nowE[0].toFixed(2)}, ${nowE[1].toFixed(2)}</b></div><div>惯性 (p,q,r) = <b>(${pos}, ${neg}, ${zer})</b>（永远不变！）</div></div><div class="anim-box${orthOk?'':' warn'}"><h5>对照：相似 C⁻¹AC</h5><div>C⁻¹AC = ${laMat2Str(S)}</div><div>${cmpMsg}</div></div>`;
+  descEl.textContent=`${p.label}。${p.alg}`;
+ }
+ function stop(){playing=false;playBtn.textContent='播放化标准形';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  const nv=+sl.value+dt*0.55;
+  if(nv>=1){sl.value='1';draw();stop();return;}
+  sl.value=nv.toFixed(2);draw();rafId=requestAnimationFrame(tick);
+ }
+ function start(){sl.value='0';playing=true;lastTs=0;playBtn.textContent='暂停';rafId=requestAnimationFrame(tick);}
+ playBtn.onclick=()=>{if(playing)stop();else start();};
+ sl.oninput=()=>{stop();draw();};
+ mount.querySelectorAll('#cq-presets .btn').forEach(b=>b.onclick=()=>{cur=b.dataset.p;mount.querySelectorAll('#cq-presets .btn').forEach(x=>x.classList.toggle('active',x===b));start();});
+ mount.querySelectorAll('#cq-mode .btn').forEach(b=>b.onclick=()=>{mode=b.dataset.m;mount.querySelectorAll('#cq-mode .btn').forEach(x=>x.classList.toggle('active',x===b));start();});
+ draw();
+}
+
 function quadraticLab(mount){
- mount.innerHTML=`<div class="widget"><div class="ctrl"><label for="qu-t">参数t <input id="qu-t" type="range" min="-3" max="3" step="0.25" value="1"></label><button class="btn" id="qu-boundary">令t=2</button></div><p>q=2x²+2txy+2y²+z²；顺序主子式：2、4−t²、4−t²。</p><div id="qu-svg"></div><p class="readout" id="qu-out" aria-live="polite"></p><p class="small muted">图在z=0截面上用射线颜色表示各单位圆方向的q符号；紫/红射线分别表示非负/负取值，定长射线不编码取值大小。一般分类依靠特征值2+t、2−t、1，而非从图形外观判断。</p></div>`;
- const slider=mount.querySelector('#qu-t');function draw(){const t=+slider.value,values=[2+t,2-t,1],pos=values.filter(v=>v>0).length,neg=values.filter(v=>v<0).length,zero=values.filter(v=>v===0).length,X=x=>180+115*x,Y=y=>180-115*y;let lines='';for(let i=0;i<72;i++){const a=i*Math.PI/36,x=Math.cos(a),y=Math.sin(a),q=2+2*t*x*y;lines+=`<line x1="180" y1="180" x2="${X(x)}" y2="${Y(y)}" stroke="${q<0?'var(--bad)':'var(--accent)'}" opacity="${q<0?1:0.25}"/>`;}mount.querySelector('#qu-svg').innerHTML=`<svg viewBox="0 0 360 360" style="width:100%;max-width:360px" role="img" aria-label="二次型在单位圆方向上的符号"><circle cx="180" cy="180" r="115" fill="none" stroke="var(--line)"/>${lines}<text x="20" y="330" fill="var(--ink)">方向(1,1)/√2：${2+t}；(1,−1)/√2：${2-t}</text></svg>`;mount.querySelector('#qu-out').textContent=`t=${t}；特征值${values.join('、')}；惯性(正,负,零)=(${pos},${neg},${zero})；${neg?'不定':zero?'非负但不正定（奇异）':'正定'}。`;}slider.oninput=draw;mount.querySelector('#qu-boundary').onclick=()=>{slider.value='2';draw();};draw();
+ mount.innerHTML=`<div class="widget"><div class="anim-head"><b>互动动画｜正定 / 半正定 / 不定 / 负定：3D 二次曲面碗形演示</b></div><div class="anim-pills" id="qu-presets"><button class="btn active" data-s="1" data-t="1" type="button">正定：朝上的碗</button><button class="btn" data-s="1" data-t="2" type="button">奇异半正定：贴地水槽(t=2)</button><button class="btn" data-s="1" data-t="3" type="button">不定：马鞍面(t=3)</button><button class="btn" data-s="-1" data-t="1" type="button">负定：倒扣的碗</button></div><div class="ctrl"><label for="qu-t">参数t <input id="qu-t" type="range" min="-3" max="3" step="0.25" value="1"></label><button class="btn" id="qu-boundary" type="button">令t=2</button><button class="btn primary" id="qu-spin" type="button">暂停旋转</button><label for="qu-yaw">视角 <input id="qu-yaw" type="range" min="0" max="360" step="2" value="38"></label></div><p class="small" id="qu-eq"></p><div id="qu-svg"></div><p class="readout" id="qu-out" aria-live="polite"></p><p class="small muted">三维曲面 z = q(x,y) 直观展示正定性：紫面在 z=0 零平面上方（q&gt;0），红面穿到零平面下方（q&lt;0），灰色虚框是 z=0 地面。拖动参数 t 看碗如何塌成水槽、再撕裂成马鞍面！</p></div>`;
+ const slider=mount.querySelector('#qu-t'),yawSl=mount.querySelector('#qu-yaw'),spinBtn=mount.querySelector('#qu-spin'),eqEl=mount.querySelector('#qu-eq'),svgBox=mount.querySelector('#qu-svg'),out=mount.querySelector('#qu-out');
+ let sign=1,spinning=true,rafId=0,lastTs=0;
+ function draw(){
+  const t=+slider.value,a=2*sign,b=t,c=2*sign;
+  const d1=a,d2=a*c-b*b;
+  const l1=2*sign+Math.abs(t),l2=2*sign-Math.abs(t);
+  const vals=[l1,l2],pos=vals.filter(v=>v>1e-6).length,neg=vals.filter(v=>v<-1e-6).length,zer=2-pos-neg;
+  const kind=pos===2?'正定（朝上的碗：除原点外全在零平面上方）':neg===2?'负定（倒扣的碗：除原点外全在零平面下方）':(pos&&neg)?'不定（马鞍面：有方向向上翘、有方向向下穿破地面）':pos?'奇异半正定（贴地水槽：沿一条直线贴在 z=0 上取 0）':'奇异半负定（倒扣水槽）';
+  eqEl.textContent=`当前二次型：q(x,y) = ${a}x² ${2*b>=0?'+':'−'} ${Math.abs(2*b)}xy ${c>=0?'+':'−'} ${Math.abs(c)}y² ｜ 顺序主子式 Δ₁ = ${d1}，Δ₂ = ${d2.toFixed(2)}`;
+  const yaw=+yawSl.value*Math.PI/180,cy=Math.cos(yaw),sy=Math.sin(yaw),pitch=0.46,cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const proj=(x,y,z)=>{
+   const x1=x*cy-y*sy,y1=x*sy+y*cy;
+   const z1=z*cp-y1*sp,depth=y1*cp+z*sp;
+   return [200+x1*96,178-z1*26,depth];
+  };
+  const N=10,R=1.15,step=2*R/N;
+  const gCorners=[[-R,-R],[R,-R],[R,R],[-R,R]].map(([x,y])=>proj(x,y,0));
+  const groundPoly=gCorners.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const quads=[];
+  const fz=(x,y)=>Math.max(-3.6,Math.min(3.6,a*x*x+2*b*x*y+c*y*y));
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+   const x0=-R+i*step,x1=x0+step,y0=-R+j*step,y1=y0+step;
+   const z00=fz(x0,y0),z10=fz(x1,y0),z11=fz(x1,y1),z01=fz(x0,y1);
+   const p00=proj(x0,y0,z00),p10=proj(x1,y0,z10),p11=proj(x1,y1,z11),p01=proj(x0,y1,z01);
+   const zm=(z00+z10+z11+z01)/4,depth=(p00[2]+p10[2]+p11[2]+p01[2])/4;
+   const col=zm>0.08?'var(--accent)':zm<-0.08?'var(--bad)':'var(--muted)';
+   const op=zm>0.08||zm<-0.08?Math.min(0.62,0.16+Math.abs(zm)*0.12):0.25;
+   quads.push({depth,pts:`${p00[0].toFixed(1)},${p00[1].toFixed(1)} ${p10[0].toFixed(1)},${p10[1].toFixed(1)} ${p11[0].toFixed(1)},${p11[1].toFixed(1)} ${p01[0].toFixed(1)},${p01[1].toFixed(1)}`,col,op});
+  }
+  quads.sort((u,v)=>u.depth-v.depth);
+  const o=proj(0,0,0),px=proj(1.45,0,0),py=proj(0,1.45,0),pz=proj(0,0,3.2);
+  const mesh=quads.map(q=>`<polygon points="${q.pts}" fill="${q.col}" fill-opacity="${q.op.toFixed(2)}" stroke="${q.col}" stroke-opacity="0.55" stroke-width="0.7"/>`).join('');
+  svgBox.innerHTML=`<svg viewBox="0 0 400 340" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="二次型3D曲面碗形动画"><polygon points="${groundPoly}" fill="var(--grid)" fill-opacity="0.35" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.1"/><line x1="${o[0].toFixed(1)}" y1="${o[1].toFixed(1)}" x2="${px[0].toFixed(1)}" y2="${px[1].toFixed(1)}" stroke="var(--muted)" stroke-width="1.2"/><line x1="${o[0].toFixed(1)}" y1="${o[1].toFixed(1)}" x2="${py[0].toFixed(1)}" y2="${py[1].toFixed(1)}" stroke="var(--muted)" stroke-width="1.2"/><line x1="${o[0].toFixed(1)}" y1="${o[1].toFixed(1)}" x2="${pz[0].toFixed(1)}" y2="${pz[1].toFixed(1)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>${mesh}<circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="4" fill="var(--ink)"/><text x="${(px[0]+6).toFixed(1)}" y="${px[1].toFixed(1)}" fill="var(--muted)" font-size="11.5">x</text><text x="${(py[0]+6).toFixed(1)}" y="${py[1].toFixed(1)}" fill="var(--muted)" font-size="11.5">y</text><text x="${(pz[0]+6).toFixed(1)}" y="${pz[1].toFixed(1)}" fill="var(--ink)" font-size="11.5">z=q(x,y)</text><text x="14" y="330" fill="var(--muted)" font-size="11.5">紫=q&gt;0（碗向上） · 红=q&lt;0（向下穿破地面） · 灰框=z=0 平面</text></svg>`;
+  out.textContent=`特征值：${l1.toFixed(2)}、${l2.toFixed(2)}；惯性 (正,负,零) = (${pos},${neg},${zer})；结论：${kind}。`;
+ }
+ function stop(){spinning=false;spinBtn.textContent='自动旋转';if(rafId)cancelAnimationFrame(rafId);}
+ function tick(ts){
+  if(!mount.isConnected){stop();return;}
+  if(!spinning)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  yawSl.value=((+yawSl.value+dt*24)%360).toFixed(1);draw();rafId=requestAnimationFrame(tick);
+ }
+ spinBtn.onclick=()=>{if(spinning)stop();else{spinning=true;lastTs=0;spinBtn.textContent='暂停旋转';rafId=requestAnimationFrame(tick);}};
+ slider.oninput=()=>{mount.querySelectorAll('#qu-presets .btn').forEach(x=>x.classList.remove('active'));draw();};
+ yawSl.oninput=()=>{stop();draw();};
+ mount.querySelector('#qu-boundary').onclick=()=>{sign=1;slider.value='2';mount.querySelectorAll('#qu-presets .btn').forEach(x=>x.classList.toggle('active',x.dataset.s==='1'&&x.dataset.t==='2'));draw();};
+ mount.querySelectorAll('#qu-presets .btn').forEach(b=>b.onclick=()=>{
+  sign=+b.dataset.s;slider.value=b.dataset.t;
+  mount.querySelectorAll('#qu-presets .btn').forEach(x=>x.classList.toggle('active',x===b));draw();
+ });
+ draw();rafId=requestAnimationFrame(tick);
 }
 
 function examClock(mount){
