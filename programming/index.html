@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="C 语言程序设计专题：结构体的定义、数组与指针、函数传参和对齐，含自编示例与练习。">
+<meta name="description" content="C 语言程序设计专题：结构体、指针、链表、多项式合并、联合体、枚举与拷贝，含自编示例与练习。">
 <meta name="theme-color" content="#f5f4f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131116" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="程序设计">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>html,body{margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>程序设计专题｜C 语言结构体</title>
+<title>程序设计专题｜C 语言结构体与链表</title>
 <style>
 :root {
   --bg: #f5f4f7; --surface: #fff; --ink: #1e1a24; --muted: #675f70;
@@ -104,7 +104,13 @@ summary { cursor: pointer; color: var(--accent); }
       <a href="#functions">指针与传参</a>
       <a href="#arrays">结构体数组</a>
       <a href="#layout">内存对齐</a>
-      <a href="#practice">自检与练习</a>
+      <a href="#practice">11A 自检与练习</a>
+      <a href="#lesson11b">11B · 零基础先看</a>
+      <a href="#linked-lists">单链表</a>
+      <a href="#polynomial">多项式相加</a>
+      <a href="#c-types">联合体与枚举</a>
+      <a href="#deep-copy">浅拷贝与深拷贝</a>
+      <a href="#practice11b">11B 自检与探究</a>
     </nav>
   </aside>
   <main>
@@ -377,6 +383,306 @@ int main(void)
       </div>
       <p class="muted">11A 课件末页对应教材 P315 第 1、2 题。</p>
     </section>
+    <section class="panel primer" id="lesson11b" aria-labelledby="lesson11b-title">
+      <h2 id="lesson11b-title">第 11B 讲 · 链表、联合体、枚举与拷贝</h2>
+      <h3>零基础先看</h3>
+      <p>数组用下标找下一项，单链表用地址找下一项。每个结点存一份数据和一个 <code>next</code> 指针，<code>head</code> 存首结点的地址，<code>NULL</code> 表示没有结点。比如 <code>head → 8 → 4 → NULL</code>，从 8 的地址顺着 <code>next</code> 找到 4。</p>
+      <ol>
+        <li><a href="#linked-lists">链表操作</a>。先画箭头，再学查找、插入、删除和逆转。</li>
+        <li><a href="#polynomial">多项式相加</a>。让两个指针指着两串按降幂排列的项，每次处理指数较大的一项。</li>
+        <li><a href="#c-types">联合体、枚举与 typedef</a>。分别解决共用存储、命名状态和缩短类型名三个问题。</li>
+        <li><a href="#deep-copy">浅拷贝与深拷贝</a>。区分复制指针值和复制指针指向的数据。</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="linked-lists" aria-labelledby="linked-lists-title">
+      <h2 id="linked-lists-title">11.4.1–11.4.2 · 单链表的基本操作</h2>
+      <p><code>p-&gt;next</code> 是后继结点的地址。查找时每轮先检查 <code>p != NULL</code>，再读 <code>p-&gt;value</code>。读不到目标，就沿 <code>p = p-&gt;next</code> 走到空指针。</p>
+      <div class="subpanel" aria-labelledby="list-lab-title">
+        <h3 id="list-lab-title">逐步看指针怎么改</h3>
+        <div class="controls">
+          <label for="list-operation">操作</label>
+          <select id="list-operation"><option value="insert">中间插入 9</option><option value="remove">删除头结点</option><option value="reverse">逆转链表</option></select>
+        </div>
+        <p id="list-trace" aria-live="polite"></p>
+        <div class="controls"><button type="button" id="list-next">下一步</button><button type="button" id="list-reset">重来</button></div>
+      </div>
+      <p>插入时先保存后半段，再把前半段接到新结点。删除时先重接前后两段，再 <code>free</code> 被删结点。头结点可能改变，所以调用者要接收新 <code>head</code>，或把 <code>&amp;head</code> 传进去让函数改。</p>
+      <p>逆转时维护两段链：<code>prev</code> 指向已逆转的部分，<code>current</code> 指向未处理部分的第一个结点。每轮先保存 <code>current-&gt;next</code>，再让 <code>current-&gt;next</code> 指回 <code>prev</code>。</p>
+      <details>
+        <summary>展开可运行的 C11 示例</summary>
+        <pre><code data-c-example="list">#include &lt;assert.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node {
+    int value;
+    struct Node *next;
+} Node;
+
+static const Node *find(const Node *p, int value)
+{
+    while (p != NULL &amp;&amp; p-&gt;value != value)
+        p = p-&gt;next;
+    return p;
+}
+
+static int insert_at(Node **link, int value)
+{
+    Node *added = malloc(sizeof *added);
+    if (added == NULL)
+        return 0;
+    added-&gt;value = value;
+    added-&gt;next = *link;
+    *link = added;
+    return 1;
+}
+
+static int erase_first(Node **link, int value)
+{
+    while (*link != NULL &amp;&amp; (*link)-&gt;value != value)
+        link = &amp;(*link)-&gt;next;
+    if (*link == NULL)
+        return 0;
+    Node *removed = *link;
+    *link = removed-&gt;next;
+    free(removed);
+    return 1;
+}
+
+static Node *reverse(Node *current)
+{
+    Node *prev = NULL;
+    while (current != NULL) {
+        Node *next = current-&gt;next;
+        current-&gt;next = prev;
+        prev = current;
+        current = next;
+    }
+    return prev;
+}
+
+static void clear(Node **head)
+{
+    while (*head != NULL)
+        erase_first(head, (*head)-&gt;value);
+}
+
+int main(void)
+{
+    Node *head = NULL;
+    if (!insert_at(&amp;head, 4) || !insert_at(&amp;head, 8)
+        || !insert_at(&amp;head-&gt;next, 9)) {
+        clear(&amp;head);
+        return EXIT_FAILURE;
+    }
+    assert(find(head, 9) != NULL);
+    assert(find(head, 7) == NULL);
+    int removed = erase_first(&amp;head, 8);
+    if (!removed) {
+        clear(&amp;head);
+        return EXIT_FAILURE;
+    }
+    head = reverse(head);
+    for (const Node *p = head; p != NULL; p = p-&gt;next)
+        printf("%d%s", p-&gt;value, p-&gt;next ? " " : "\n");
+    clear(&amp;head);
+    return EXIT_SUCCESS;
+}</code></pre>
+        <p>输出 <code>4 9</code>。这里的 <code>link</code> 始终指向一处可以改写的指针，可能是 <code>head</code> 的地址，也可能是某个结点的 <code>next</code> 成员的地址。</p>
+      </details>
+    </section>
+
+    <section class="panel" id="polynomial" aria-labelledby="polynomial-title">
+      <h2 id="polynomial-title">11.4.3 · 用链表做多项式相加</h2>
+      <p>每个结点记录指数、系数和下一项地址。只存非零系数项，同一条链表的指数严格递减。例子用整数系数，输入和运算结果应在 <code>int</code> 可表示范围内。</p>
+      <ol>
+        <li>比较两边当前项的指数。指数较大的一项直接加入结果，并移动该侧指针。</li>
+        <li>指数相同就相加，若结果为零则跳过这一项。两侧指针都向后移。</li>
+        <li>一侧走完后，复制另一侧剩余的项。新结点用尾指针链接，输入链表可以保持原样。</li>
+      </ol>
+      <p>手算 <code>(6x⁴ + 2x − 3) + (−6x⁴ + 5x² + 1)</code>。四次项抵消，二次项取 5，一次项取 2，常数项为 −2，因此结果是 <code>5x² + 2x − 2</code>。</p>
+      <details>
+        <summary>展开可运行的合并示例</summary>
+        <pre><code data-c-example="polynomial">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Term {
+    int exponent;
+    int coefficient;
+    struct Term *next;
+} Term;
+
+static void clear(Term *head)
+{
+    while (head != NULL) {
+        Term *next = head-&gt;next;
+        free(head);
+        head = next;
+    }
+}
+
+static int add(const Term *a, const Term *b, Term **result)
+{
+    Term **tail = result;
+    *result = NULL;
+    while (a != NULL || b != NULL) {
+        int exponent, coefficient;
+        if (b == NULL || (a != NULL &amp;&amp; a-&gt;exponent &gt; b-&gt;exponent)) {
+            exponent = a-&gt;exponent;
+            coefficient = a-&gt;coefficient;
+            a = a-&gt;next;
+        } else if (a == NULL || b-&gt;exponent &gt; a-&gt;exponent) {
+            exponent = b-&gt;exponent;
+            coefficient = b-&gt;coefficient;
+            b = b-&gt;next;
+        } else {
+            exponent = a-&gt;exponent;
+            coefficient = a-&gt;coefficient + b-&gt;coefficient;
+            a = a-&gt;next;
+            b = b-&gt;next;
+        }
+        if (coefficient == 0)
+            continue;
+        *tail = malloc(sizeof **tail);
+        if (*tail == NULL) {
+            clear(*result);
+            *result = NULL;
+            return 0;
+        }
+        **tail = (Term){exponent, coefficient, NULL};
+        tail = &amp;(*tail)-&gt;next;
+    }
+    return 1;
+}
+
+int main(void)
+{
+    Term a0 = {0, -3, NULL}, a1 = {1, 2, &amp;a0}, a4 = {4, 6, &amp;a1};
+    Term b0 = {0, 1, NULL}, b2 = {2, 5, &amp;b0}, b4 = {4, -6, &amp;b2};
+    Term *result;
+    if (!add(&amp;a4, &amp;b4, &amp;result))
+        return EXIT_FAILURE;
+    for (const Term *p = result; p != NULL; p = p-&gt;next)
+        printf("(%d, %d)\n", p-&gt;exponent, p-&gt;coefficient);
+    clear(result);
+    return EXIT_SUCCESS;
+}</code></pre>
+        <p>结果按行输出 <code>(2, 5)</code>、<code>(1, 2)</code>、<code>(0, -2)</code>。两个输入都为空，或所有项抵消时，结果用 <code>NULL</code> 表示。</p>
+      </details>
+    </section>
+
+    <section class="panel" id="c-types" aria-labelledby="c-types-title">
+      <h2 id="c-types-title">11.5–11.6 · union、enum 与 typedef</h2>
+      <p><code>union</code> 的成员共用存储，大小至少容得下最大成员，也可能受对齐影响。程序通常只按当前写入的成员取值。用一个 <code>enum</code> 标签记录当前有效成员，就可以用 <code>switch</code> 决定读哪一个。</p>
+      <p>枚举常量默认从 0 开始。为某个常量显式赋值后，下一个默认值是它加 1。<code>typedef</code> 给已有类型起别名，例如 <code>typedef int Scores[4];</code> 后的 <code>Scores s;</code> 声明了一个含 4 个 <code>int</code> 的数组。</p>
+      <details>
+        <summary>展开可运行的带标签联合体</summary>
+        <pre><code data-c-example="tagged">#include &lt;stdio.h&gt;
+
+typedef enum { COUNT = 4, FRACTION } Kind;
+
+typedef struct {
+    Kind kind;
+    union {
+        int count;
+        double fraction;
+    } value;
+} Reading;
+
+static void print(Reading reading)
+{
+    switch (reading.kind) {
+    case COUNT:
+        printf("%d\n", reading.value.count);
+        break;
+    case FRACTION:
+        printf("%.2f\n", reading.value.fraction);
+        break;
+    }
+}
+
+int main(void)
+{
+    Reading reading = { .kind = COUNT, .value = { .count = 7 } };
+    print(reading);
+    reading = (Reading){ .kind = FRACTION, .value = { .fraction = 0.25 } };
+    print(reading);
+    return 0;
+}</code></pre>
+        <p>输出 <code>7</code> 和 <code>0.25</code>。<code>FRACTION</code> 的枚举值是 5。按标准 C11，联合体也支持用指定成员的方式初始化，并可按值传参。</p>
+      </details>
+    </section>
+
+    <section class="panel" id="deep-copy" aria-labelledby="deep-copy-title">
+      <h2 id="deep-copy-title">浅拷贝与深拷贝</h2>
+      <p>假设 <code>struct Label { char *text; };</code>，<code>a.text</code> 指向一段动态分配的字符串。执行 <code>b = a</code> 会复制地址，所以两根指针指向同一段字符。反过来，如果成员是 <code>char text[12]</code>，结构体赋值时会把内嵌数组的元素一起复制过去。</p>
+      <p>要为 <code>b.text</code> 准备独立字符串，先分配 <code>strlen(a.text) + 1</code> 字节，把结尾的 <code>'\0'</code> 也复制进去。下面是针对<strong>有效的、以零字符结尾的源字符串</strong>的例子。源和副本都各自释放自己申请的内存。</p>
+      <details>
+        <summary>展开可运行的字符串深拷贝</summary>
+        <pre><code data-c-example="copy">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+struct Label { char *text; };
+
+static char *copy_text(const char *source)
+{
+    size_t bytes = strlen(source) + 1;
+    char *copy = malloc(bytes);
+    if (copy != NULL)
+        memcpy(copy, source, bytes);
+    return copy;
+}
+
+int main(void)
+{
+    struct Label a = {copy_text("cat")};
+    if (a.text == NULL)
+        return EXIT_FAILURE;
+    struct Label b = a;
+    b.text[0] = 'b';
+    puts(a.text);     /* bat */
+
+    /* b 原先只借用了 a.text，现在得到独立分配的缓冲区。 */
+    b.text = copy_text(a.text);
+    if (b.text == NULL) {
+        free(a.text);
+        return EXIT_FAILURE;
+    }
+    b.text[0] = 'm';
+    printf("%s %s\n", a.text, b.text);  /* bat mat */
+    free(b.text);
+    free(a.text);
+    return EXIT_SUCCESS;
+}</code></pre>
+      </details>
+      <fieldset class="practice" data-quiz="pointer-copy">
+        <legend>自检：<code>a.text</code> 指向动态字符串 <code>"dog"</code>。<code>b = a;</code> 后执行 <code>b.text[0] = 'f';</code>。此时读 <code>a.text</code> 会看到什么？</legend>
+        <label><input type="radio" name="pointer-copy" value="dog"> dog</label>
+        <label><input type="radio" name="pointer-copy" value="fog"> fog</label>
+        <p class="feedback" aria-live="polite"></p>
+      </fieldset>
+    </section>
+
+    <section class="panel" id="practice11b" aria-labelledby="practice11b-title">
+      <h2 id="practice11b-title">11B 自检与探究</h2>
+      <fieldset class="practice" data-quiz="reverse-first">
+        <legend>逆转单链表时，<code>current</code> 指向待处理结点。执行 <code>current-&gt;next = prev</code> 前要先保存什么？</legend>
+        <label><input type="radio" name="reverse-first" value="value"> 当前结点的数据</label>
+        <label><input type="radio" name="reverse-first" value="next"> <code>current-&gt;next</code> 原来的值</label>
+        <p class="feedback" aria-live="polite"></p>
+      </fieldset>
+      <div class="practice">
+        <h3>自编探究 · 环形链表报数</h3>
+        <p>5 个结点编号为 1 至 5，按号从小到大首尾相连。从 1 开始报数，每报到 3 就将该结点移出，再从它的后继重新报 1。写出移出顺序和最后留下的编号。</p>
+        <details><summary>提示 1</summary><p>用 <code>current</code> 指向当前报数者，<code>prev</code> 指向它的前驱。</p></details>
+        <details><summary>提示 2</summary><p>从当前报 1 的人出发，沿环走两次就到待删结点。环尾连回环首，无需检查是否走到 <code>NULL</code>。</p></details>
+        <details><summary>提示 3</summary><p>保存待删结点的后继，把 <code>prev-&gt;next</code> 指向后继，再删除当前结点。下一轮从原后继开始。</p></details>
+        <details><summary>解答</summary><p>第 1 轮从 1 开始，移出 3。第 2 轮从 4 开始，移出 1。第 3 轮从 2 开始，移出 5。第 4 轮从 2 开始，移出 2。移出顺序为 <code>3, 1, 5, 2</code>，剩下 4。若用动态结点实现，删除后只通过保存的后继继续，最后也释放剩余结点。</p></details>
+      </div>
+      <p class="muted">教材作业索引：P316–317 习题 11、12*（选做）。</p>
+    </section>
   </main>
 </div>
 <script>
@@ -452,7 +758,54 @@ byId('member-order').addEventListener('change', renderLayout);
 byId('alignment-cap').addEventListener('change', renderLayout);
 renderLayout();
 
+const listTraces = {
+  insert: [
+    "初始：head → 8 → 4 → NULL。准备在 8 后插入 9。",
+    "先让 9 的 next 指向 4。原链表仍是 head → 8 → 4 → NULL。",
+    "把 8 的 next 改为 9。结果：head → 8 → 9 → 4 → NULL。"
+  ],
+  remove: [
+    "初始：head → 8 → 4 → NULL。准备删除 8。",
+    "保存 8 的地址，再让 head 指向 4。此时能分别找到旧结点和剩余链表。",
+    "释放 8。结果：head → 4 → NULL。"
+  ],
+  reverse: [
+    "初始：prev → NULL，current → 8 → 4 → NULL。",
+    "先保存 4 的地址。断开 8 → 4 后，可从这个保存的地址继续。",
+    "把 8 的 next 改为 NULL。将 prev 移到 8，current 移到 4。",
+    "保存 4 原来的 next（NULL），再把 4 的 next 改为 8。prev 移到 4，current 变为 NULL。",
+    "current 已为空。把 head 改为 prev。结果：head → 4 → 8 → NULL。"
+  ]
+};
+let listStep = 0;
+function showListStep() {
+  const steps = listTraces[byId("list-operation").value];
+  byId("list-trace").textContent = steps[listStep];
+  byId("list-next").disabled = listStep === steps.length - 1;
+}
+function resetListStep() {
+  listStep = 0;
+  showListStep();
+}
+byId("list-operation").addEventListener("change", resetListStep);
+byId("list-reset").addEventListener("click", resetListStep);
+byId("list-next").addEventListener("click", () => {
+  listStep++;
+  showListStep();
+});
+showListStep();
+
 const quiz = {
+  "pointer-copy": {
+    correct: "fog",
+    yes: "答对了。两根指针指向同一块动态内存。",
+    no: "b = a 复制了地址。沿两根指针看到的是同一串字符。"
+  },
+  "reverse-first": {
+    correct: "next",
+    yes: "答对了。保留旧的 next，才能找到尚未逆转的部分。",
+    no: "结点的数据不用改。需要先记住原后继的位置。"
+  },
   copy: {
     correct: '20',
     yes: '答对了。修改发生在副本上，返回值也没有写回。',

@@ -4545,8 +4545,76 @@ $$T=\lim_{\varepsilon\to0^+}\int_\varepsilon^4\frac{dh}{2\sqrt h}=\lim_{\varepsi
   ]
 };
 
-UNITS.unshift({id:"current-int",title:"跟课堂：Week 9–12 积分",lessons:["ir1","ip1","ir2","ip2","ip3"]});
-SCHEDULE.push(["课堂补练",[["Week 9–10","黎曼积分与可积性","ir1"],["Week 10","不定积分","ip1"],["作业回炉","积分估计五类题","ir2"],["Week 11","积分计算与 Taylor 积分余项","ip2"],["Week 12","面积、体积、弧长与曲率","ip3"]]]);
+LESSONS.ip4 = {
+  unit: "current-int", n: 6, title: "Week 13｜反常积分与判敛",
+  goal: "找出所有需要取极限的位置，写出截断积分，并按函数符号选判别法。",
+  widget: null,
+  sections: [
+    {id:"ip4-limits", h:"6.1｜截断、拆分，再取极限", html:R`
+      <p>反常积分在两种地方需要截断：区间延伸到无穷远，或函数在有限点附近无界。收敛是指截断积分趋于一个<b>有限</b>的数。</p>
+      <p>例如 $\int_2^A x^{-2}dx=1/2-1/A$，令 $A\to\infty$ 得 $1/2$。又如 $\int_\varepsilon^4 x^{-1/2}dx=4-2\sqrt\varepsilon$，当 $\varepsilon\to0^+$ 时趋于 $4$。</p>
+      <p>左端无穷远就让左截点趋于 $-\infty$。遇到双侧无穷远、两个瑕点或内部瑕点，先拆成每段只有一个问题端点的积分，各自取极限。比如 $\int_{-A}^{A} x\,dx=0$，但左右单独积分都发散，故 $\int_{-\infty}^{\infty}x\,dx$ 发散。</p>
+      <p>物理直觉：向外走时，若阻力按距离的平方倒数衰减，总功可能有限。排水时，即使瞬时流速趋于零，只要每层水所需时间按水深的 $-1/2$ 次幂增长，累计时间仍有限。</p>`},
+    {id:"ip4-powers", h:"6.1｜两类幂积分和对数换元", html:R`
+      <ul><li>无穷远：$\int_1^\infty x^{-p}dx$ 当且仅当 $p\gt1$ 收敛。</li><li>有限瑕点：$\int_0^1 x^{-p}dx$ 当且仅当 $p\lt1$ 收敛。</li></ul>
+      <p>$p\ne1$ 时，截断积分靠原函数 $x^{1-p}/(1-p)$ 计算，再按截点趋于 $\infty$ 或 $0$ 判断 $x^{1-p}$。$p=1$ 时用 $\ln x$：两个端点都发散。瑕点在 $a$ 时，用 $t=x-a$ 把它移到零。</p>
+      <p>若同时看到 $\ln x$ 和 $dx/x$，试 $u=\ln x$。例如 $\int_{e^2}^\infty dx/[x(\ln x)^2]$ 在有限截点处换元后变成从 $2$ 积到 $\ln A$ 的 $u^{-2}$，所以积分值为 $1/2$。</p>`},
+    {id:"ip4-compare", h:"6.2｜非负函数的比较法", html:R`
+      <p>非负函数的累计面积只增不减。截断面积有统一上界就收敛。端点附近若 $0\le f\le g$，则 $g$ 收敛可推 $f$ 收敛，$f$ 发散可推 $g$ 发散。</p>
+      <p>若 $f/g\to L$，且 $0\lt L\lt\infty$，两者同敛散，因为 $f$ 最终被 $g$ 的两个正倍数夹住。若 $L=0$，仍可由 $g$ 收敛推出 $f$ 收敛，因为最终有 $f\le g$。用幂函数作比较对象，就是讲义的幂判别法。</p>
+      <p>例如 $\sqrt{1+x^2}/(1+x^3)$ 在无穷远与 $1/x^2$ 的比值趋于 $1$，因此从 $1$ 积到无穷远收敛。比较大小只需要在所考察的端点附近成立。</p>`},
+    {id:"ip4-special", h:"6.2｜Gamma 与 Beta：逐个检查端点", html:R`
+      <p><b>Gamma 型</b>：$x^{\alpha-1}e^{-x}$ 在 $0$ 附近与 $x^{\alpha-1}$ 的比值趋于 $1$，因此在零处要求 $\alpha\gt0$。无穷远处与 $x^{-2}$ 的比值为 $e^{(\alpha+1)\ln x-x}\to0$，所以尾部总收敛。两端合起来要求 $\alpha\gt0$。</p>
+      <p><b>Beta 型</b>：$x^{\alpha-1}(1-x)^{\beta-1}$ 在 $0$ 附近比 $x^{\alpha-1}$，在 $1$ 附近比 $(1-x)^{\beta-1}$。另外那个因子在各自的端点都趋于 $1$。用 $t=1-x$ 处理右端点，得到 $\alpha\gt0$ 与 $\beta\gt0$ 必须同时成立。</p>`},
+    {id:"ip4-cauchy", h:"6.3｜柯西准则、绝对收敛与条件收敛", html:R`
+      <p><b>柯西准则</b>：给任意误差 $\varepsilon\gt0$，只要两个截点 $U,V$ 都足够远，就必须有 $\left|\int_U^V f(x)dx\right|\lt\varepsilon$，而且此条件也足以证明收敛。若能在任意远处找到面积始终不小的一段，就可证明发散。</p>
+      <p>$\int |f|$ 收敛叫绝对收敛，由 $|\int_U^V f|\le\int_U^V|f|$ 可知 $\int f$ 也收敛。$\int f$ 收敛而 $\int|f|$ 发散，叫条件收敛。</p>
+      <p>例如 $\int_1^\infty\cos(2x)\,dx$ 发散。无论走多远，都可挑到以 $n\pi$ 为中心、左右各长 $\pi/4$ 的正半波，该段积分恒等于 $1$。</p>`},
+    {id:"ip4-tests", h:"6.3｜怎么选狄利克雷或阿贝尔", html:R`
+      <ul><li><b>狄利克雷</b>：$F(A)=\int_a^Af(x)dx$ 有界，且 $g$ 单调趋零，则 $\int_a^\infty fg$ 收敛。可先找正弦、余弦等累计积分有界的因子，再查剩下的权重。</li>
+      <li><b>阿贝尔</b>：$\int_a^\infty f$ 已经收敛，且 $g$ 单调有界，则 $\int_a^\infty fg$ 收敛。因为 $g$ 有有限极限 $L$，可拆成 $L$ 与 $g-L$，后者单调趋零。</li></ul>
+      <p>例：$\int_1^\infty\sin(2x)/\sqrt{x}\,dx$ 可用狄利克雷。再乘上单调有界且趋于 $2$ 的 $2-e^{-x}$，即可用阿贝尔。判断有界时，检查的是 $F(A)$。</p>
+      <p>判绝对收敛可按周期累加：取绝对值后，$\int_{2n\pi}^{2(n+1)\pi}|\sin t|dt=4$，余弦也一样。因此除以 $\sqrt t$ 后，每段至少有 $4/\sqrt{2(n+1)\pi}$。这些下界累加发散，可用调和级数比较。</p>
+      <p>振荡越来越快时先换元。例如 $t=x^3$ 会把 $x\cos(x^3)dx$ 化为 $\cos t\,dt/(3t^{1/3})$。再用狄利克雷和逐周期估计，分别检查普通积分与绝对值积分。</p>`}
+  ],
+  concepts: [
+    {id:"ip4-c-split", sec:"ip4-limits", q:R`若 $\int_{-A}^A x\,dx$ 恒为零，$\int_{-\infty}^{\infty}x\,dx$ 怎样？`, opts:["收敛到零","发散","绝对收敛","条件收敛"], a:1, ex:"要把左右两端分别截断。右半面积无界，左半积分也没有有限极限。"},
+    {id:"ip4-c-power", sec:"ip4-powers", q:R`$\int_0^1x^{-3/4}dx$ 与 $\int_1^\infty x^{-3/4}dx$ 如何判定？`, opts:["都收敛","都发散","前者收敛，后者发散","前者发散，后者收敛"], a:2, ex:"零附近要求指数小于 1，无穷远要求指数大于 1。"},
+    {id:"ip4-c-ratio", sec:"ip4-compare", q:R`在无穷远 $f,g$ 为正，$f/g\to0$ 且 $\int g$ 收敛。哪项成立？`, opts:["f 的积分收敛","f 的积分发散","必须求出 f 的原函数","只有两个积分相等才可判断"], a:0, ex:"最终 f 小于 g，非负函数的累计面积也更小。"},
+    {id:"ip4-c-dir", sec:"ip4-tests", q:R`用狄利克雷证明 $\int_1^\infty f(x)g(x)dx$ 收敛时，除了 $g$ 单调趋零，还要查什么？`, opts:[R`$f(x)$ 有界`,R`$f(x)$ 单调`,R`$\int_1^A f(x)dx$ 随 $A$ 有界`,R`$f(x)$ 处处为正`], a:2, ex:"检查累计积分。例如常数函数 1 本身有界，但从 1 积到 A 的值为 A−1。"},
+    {id:"ip4-c-abel", sec:"ip4-tests", q:R`已知 $\int_1^\infty f(x)dx$ 收敛，$g(x)=2-1/x$。哪条可以直接推出 $\int_1^\infty f(x)g(x)dx$ 收敛？`, opts:["阿贝尔判别法","把 g 当作趋零函数用狄利克雷","从 g 有界推出绝对收敛","从 g 趋于 2 推出发散"], a:0, ex:"g 单调且有界，f 的积分已收敛，满足阿贝尔判别法。"}
+  ],
+  methods: [
+    {id:"m-ip4-end", title:"先拆问题端点，再单独截断", steps:["找出无穷远或无界点，每段保留一个问题端点。","给每段单独写趋近方向与极限。","所有部分都有限才收敛。双侧瑕点不能让两边共用一个截断来抵消。"]},
+    {id:"m-ip4-compare", title:"非负积分按端点比较", steps:["先固定正在考察的端点。", "留下起主要作用的因子，用幂积分或已知积分作比较。","确认大小关系方向，或写出正有限的比值极限。"]},
+    {id:"m-ip4-osc", title:"振荡积分分普通与绝对值两次判", steps:["把振荡项拆出，必要时先对振荡项的自变量换元。","按累计积分有界或已收敛，配合权重的单调性选狄利克雷或阿贝尔。","绝对值另判：可用上界证收敛，用每周期面积下界证发散。"]}
+  ],
+  problems: [
+    {id:"ip4-p-middle", lv:"基础", src:"自编 · 内部瑕点", stmt:R`<p>判断 $\int_0^3|x-1|^{-1/3}dx$ 是否收敛；若收敛，求值。</p>`,
+     hints:["函数在 1 附近无界，把区间从 1 拆开。",R`左边令 $t=1-x$，右边令 $t=x-1$。`,R`两边分别从 $\varepsilon$ 积到 1 和 2，原函数为 $3t^{2/3}/2$。`], method:"m-ip4-end",
+     sol:R`<p>在 $x=1$ 拆成两个单侧积分，用 $t=|x-1|$ 分别得到 $\int_0^1 t^{-1/3}dt$ 与 $\int_0^2 t^{-1/3}dt$。对任意 $c\gt0$，$\int_\varepsilon^c t^{-1/3}dt=\frac32(c^{2/3}-\varepsilon^{2/3})$。让各自的 $\varepsilon\to0^+$，两段都收敛，相加得 $\frac32(1+2^{2/3})$。</p>`},
+    {id:"ip4-p-logs", lv:"基础", src:"自编 · 三次对数权重", stmt:R`<p>把 $\int_{e^2}^\infty dx/[x(\ln x)^3]$ 写成截断极限并求值。</p>`,
+     hints:[R`先把上限改成 $A$。`,R`令 $u=\ln x$，上下限变成 $2,\ln A$。`,R`$u^{-3}$ 的原函数为 $-1/(2u^2)$。`], method:"m-ip4-end",
+     sol:R`<p>在有限区间做换元 $u=\ln x$，得到 $\int_2^{\ln A}u^{-3}du=1/8-1/[2(\ln A)^2]$。$A\to\infty$ 时第二项趋于零，因此积分收敛，值为 $1/8$。</p>`}
+  ],
+  variants: [
+    {id:"ip4-v-ends", lv:"变种", src:"自编 · 两端比较不同的幂", stmt:R`<p>求使 $\int_0^\infty x^{s-1}/(1+x^3)\,dx$ 收敛的所有实数 $s$。</p>`,
+     hints:["在 1 拆开，分别看 0 和无穷远。",R`在 0 附近与 $x^{s-1}$ 比。`,R`无穷远分母主要是 $x^3$，与 $x^{s-4}$ 比。`], method:"m-ip4-compare",
+     sol:R`<p>在 0 附近，原被积函数除以 $x^{s-1}$ 得 $1/(1+x^3)\to1$，故要求 $1-s\lt1$，即 $s\gt0$。在无穷远，除以 $x^{s-4}$ 得 $x^3/(1+x^3)\to1$，要求 $4-s\gt1$，即 $s\lt3$。两端同时成立，得 $0\lt s\lt3$。</p>`},
+    {id:"ip4-v-abel", lv:"变种", src:"自编 · 有限非零极限的权重", stmt:R`<p>用阿贝尔判别法证明 $\int_1^\infty \frac{\cos(3x)}{\sqrt{x}}\left(3-\frac1{x^2}\right)dx$ 收敛。可用狄利克雷先判其中一部分。</p>`,
+     hints:["把乘在括号里的权重放在最后检查。",R`$\int_1^A\cos(3x)dx=(\sin(3A)-\sin3)/3$，始终有界。`,R`$3-1/x^2$ 单调增加并趋于 3。`], method:"m-ip4-osc",
+     sol:R`<p>$\left|\int_1^A\cos(3x)\,dx\right|\le2/3$，而 $1/\sqrt{x}$ 单调趋零。狄利克雷判别法给出 $\int_1^\infty \cos(3x)/\sqrt{x}\,dx$ 收敛。再乘的 $3-1/x^2$ 单调且有界，由阿贝尔判别法得所求积分收敛。</p>`}
+  ],
+  extensions: [
+    {id:"ip4-e-wave", lv:"延伸", src:"自编 · 振荡换元与周期下界", stmt:R`<p>判断 $\int_1^\infty x^2\sin(x^4)\,dx$ 是绝对收敛、条件收敛还是发散。可用调和级数发散。</p>`,
+     hints:[R`令 $t=x^4$，则 $x^2dx=dt/(4t^{1/4})$。`,"先用狄利克雷判原积分，再对绝对值做同样的换元。",R`在 $[2n\pi,2(n+1)\pi]$ 上，$t^{-1/4}$ 至少为 $[2(n+1)\pi]^{-1/4}$，而 $|\sin t|$ 在该段的积分为 4。`], method:"m-ip4-osc",
+     sol:R`<p>把上限先截为 $A$，令 $t=x^4$，得到 $\frac14\int_1^{A^4}t^{-1/4}\sin t\,dt$。$\int_1^B\sin t\,dt=\cos1-\cos B$ 有界，$t^{-1/4}$ 单调趋零，故原积分收敛。对绝对值做相同换元，每个周期至少贡献 $[2(n+1)\pi]^{-1/4}$。它不小于 $(2\pi)^{-1/4}/(n+1)$，这些正数累加发散。故原积分条件收敛。</p>`}
+  ]
+};
+
+
+UNITS.unshift({id:"current-int",title:"跟课堂：Week 9–13 积分",lessons:["ir1","ip1","ir2","ip2","ip3","ip4"]});
+SCHEDULE.push(["课堂补练",[["Week 9–10","黎曼积分与可积性","ir1"],["Week 10","不定积分","ip1"],["作业回炉","积分估计五类题","ir2"],["Week 11","积分计算与 Taylor 积分余项","ip2"],["Week 12","面积、体积、弧长与曲率","ip3"],["Week 13","反常积分与判敛","ip4"]]]);
 
 LESSONS.i4.variants.push(
   {"id":"i4-integrate-order","lv":"变种","src":"自编练习 · 积分升阶","stmt":"<p>设 $A(x)=\\int_0^x[\\ln(1+t^2)-t^2]\\,dt$。求 $A(x)$ 在 $0$ 处第一个非零项，证明余项估计，并计算 $\\lim_{x\\to0}A(x)/x^5$。<\/p>","hints":["先展开被积函数：$\\ln(1+u)=u-\\frac{u^2}2+o(u^2)$，令 $u=t^2$。被积式里的 $t^2$ 会被抵消。","被积式 $=-\\frac{t^4}2+r(t)$，$r(t)=o(t^4)$。$t^4$ 积分后变成 $\\frac{x^5}5$，所以首项是 $-\\frac{x^5}{10}$。","余项：给定 $\\varepsilon\\gt0$，$|t|$ 足够小时 $|r(t)|\\le\\varepsilon t^4$，于是 $\\bigl|\\int_0^xr(t)\\,dt\\bigr|\\le\\varepsilon\\frac{|x|^5}5$（正负 $x$ 都成立）。"],"method":"m-int-limit","sol":"<p><b>第 1 步：展开被积函数<\/b>。$\\ln(1+u)=u-\\frac{u^2}2+o(u^2)$，代 $u=t^2$：$$\\ln(1+t^2)-t^2=t^2-\\frac{t^4}2+o(t^4)-t^2=-\\frac{t^4}2+r(t),\\quad r(t)=o(t^4).$$<\/p>\n<p><b>第 2 步：余项估计<\/b>。$r(t)=o(t^4)$ 的意思是：对任意 $\\varepsilon\\gt0$，存在 $\\delta\\gt0$，当 $|t|\\lt\\delta$ 时 $|r(t)|\\le\\varepsilon t^4$。于是对 $|x|\\lt\\delta$（无论 $x$ 正负，$t$ 都在 0 与 $x$ 之间）：$$\\Big|\\int_0^xr(t)\\,dt\\Big|\\le\\Big|\\int_0^x\\varepsilon t^4\\,dt\\Big|=\\frac{\\varepsilon|x|^5}5.$$ 所以 $\\int_0^xr(t)\\,dt=o(x^5)$。<\/p>\n<p><b>第 3 步：积分<\/b>。$$A(x)=\\int_0^x\\Big(-\\frac{t^4}2\\Big)dt+\\int_0^xr(t)\\,dt=-\\frac{x^5}{10}+o(x^5).$$ 首个非零项为 $-\\frac{x^5}{10}$（四次项积分升为五次，系数 $-\\frac12$ 再除以 5）。<\/p>\n<p><b>第 4 步：极限<\/b>。$\\frac{A(x)}{x^5}=-\\frac1{10}+\\frac{o(x^5)}{x^5}\\to-\\frac1{10}$。<\/p>\n<p><b>答案：首项 $-\\frac{x^5}{10}$，$\\lim_{x\\to0}A(x)/x^5=-\\frac1{10}$。<\/b><\/p>"},
@@ -4921,6 +4989,11 @@ LESSONS.ip1.variants.push(...[
 /* ================= 零基础先看与独立题补丁（2026-11-27） ================= */
 /* 每课导读放在讲解前；补丁只覆盖题面、提示、解答文字，题目 ID、题量与存储格式不变，旧进度可直接导入。 */
 const PRIMERS = {
+"ip4": R`<p>想象面积一直加：有时区间无限长，有时函数在一个点附近无限高。反常积分都先在安全的范围内算普通积分，再一点点靠近问题的位置。</p>
+<ol><li><b>找端点。</b> 看到 $\infty$ 或被积函数无界处，就标一个需要取极限的位置。</li>
+<li><b>算不出原函数时先比较。</b> 非负曲线可以比面积。无穷远的 $x^{-p}$ 要 $p\gt1$，零附近要 $p\lt1$。</li>
+<li><b>正负交替时查两次。</b> 先判带符号积分，再查取绝对值后的面积。</li></ol>
+<p>先读“截断、拆分，再取极限”，选做自检题“对称截断”，再学比较法和两个振荡判别法。</p>`,
 "ap1": "<p><b>这课一句话<\/b>：用积分求平面图形的面积。直角坐标下把图形切成细竖条，每条面积是“上边减下边”乘 $dx$；极坐标下切成细扇形，每块面积是 $\\frac12r^2d\\theta$。动笔前一定先画图、求交点、判断谁在上（或谁在外）。<\/p>\n<p><b>先补这几个词<\/b><\/p>\n<ul>\n<li><b>交点<\/b>：两条曲线方程联立的解，决定积分上下限。例：$y=x$ 与 $y=x^2$ 交于 $x=0,1$。<\/li>\n<li><b>上减下<\/b>：竖条高度 $=f(x)-g(x)$，要求 $f\\ge g$。谁在上，代一个中间点比较。<\/li>\n<li><b>分段<\/b>：上下关系在交点处交换时，每段分别“上减下”，或写 $\\int|f-g|$。<\/li>\n<li><b>极坐标<\/b>：点到原点距离 $r$、与 $x$ 轴正向夹角 $\\theta$，$x=r\\cos\\theta$，$y=r\\sin\\theta$，$x^2+y^2=r^2$。<\/li>\n<li><b>扇形面积<\/b>：半径 $r$、圆心角 $d\\theta$ 的扇形面积 $\\frac12r^2d\\theta$（整圆 $\\pi r^2$ 对应 $2\\pi$，按比例）。<\/li>\n<li><b>极坐标面积公式<\/b>：$A=\\frac12\\int_\\alpha^\\beta r(\\theta)^2d\\theta$，要求每条射线恰好穿过区域一次、$r\\ge0$。<\/li>\n<li><b>两曲线之间<\/b>：$A=\\frac12\\int(r_{外}^2-r_{内}^2)d\\theta$；若外边界在某角度换了一条曲线，按角度分段。<\/li>\n<li><b>负半径<\/b>：$r\\lt0$ 的点画在相反方向，可能把同一段曲线重复描一遍，导致面积算重。<\/li>\n<li><b>二倍角<\/b>：$\\cos^2\\theta=\\frac{1+\\cos2\\theta}{2}$，算 $\\int\\cos^2$ 必用。<\/li>\n<\/ul>\n<p><b>用数字走一遍<\/b>：两种坐标各算一个。<\/p>\n<ol>\n<li>直角坐标：$y=2x$ 与 $y=x^2$。交点 $2x=x^2\\Rightarrow x=0,2$。代 $x=1$：$2\\gt1$，所以 $y=2x$ 在上。<\/li>\n<li>面积 $=\\int_0^2(2x-x^2)dx=\\big[x^2-\\frac{x^3}3\\big]_0^2=4-\\frac83=\\frac43$。<\/li>\n<li>极坐标：第一象限内半径 $2$ 的四分之一圆，$r\\equiv2$，$\\theta\\in[0,\\frac\\pi2]$。面积 $=\\frac12\\int_0^{\\pi/2}2^2d\\theta=\\frac12\\cdot4\\cdot\\frac\\pi2=\\pi$。<\/li>\n<li>验算：整圆面积 $\\pi\\cdot2^2=4\\pi$，四分之一正是 $\\pi$。若忘了 $\\frac12$ 会得到 $2\\pi$，明显不对。<\/li>\n<\/ol>\n<p><b>和学过的东西是一回事<\/b>：高中“用定积分求曲边梯形面积”就是第 1 节；扇形面积 $\\frac12r^2\\alpha$ 是高中弧度制公式，第 2 节只是把它切成无数个细扇形加起来。<\/p>\n<p><b>本课怎么学<\/b>：先看第 1 节，做 p1（上下交换，最容易上手）。再看第 2 节极坐标公式和三个易错点，做 e1（描两次的陷阱）。然后 v2（两圆公共部分，按角度分段）。最后看第 3 节，做 p2（真题）和 v1。<\/p>\n<p class=\"callout\"><b>卡住时问自己<\/b>：① 我画图了吗？交点求出来了吗？② 直角坐标：每一段谁在上？极坐标：每个角度谁在外？③ 极坐标：角区间是否恰好把区域扫过一次，$r$ 有没有变负？$\\frac12$ 写了吗？<\/p>",
 "ap2": "<p><b>这课一句话<\/b>：平面区域绕一条直线转一圈，得到旋转体。求体积的办法是“切片”：用垂直于旋转轴的平面把它切成薄片，每片是圆盘或圆环，把截面面积积起来就是体积。最关键的一步是算对“半径”——它是点到<b>旋转轴<\/b>的距离。<\/p>\n<p><b>先补这几个词<\/b><\/p>\n<ul>\n<li><b>旋转轴<\/b>：区域绕着转的那条直线，可以是 $x$ 轴、$y$ 轴，也可以是 $y=2$ 这样的平行线。<\/li>\n<li><b>截面<\/b>：垂直于旋转轴切出来的平面图形。绕 $x$ 轴就竖着切（对 $x$ 积分），绕 $y$ 轴就横着切（对 $y$ 积分）。<\/li>\n<li><b>圆盘<\/b>：区域紧贴旋转轴时，截面是实心圆，面积 $\\pi R^2$。例：$y=x$ 下方绕 $x$ 轴，$x$ 处 $R=x$。<\/li>\n<li><b>圆环（垫圈）<\/b>：区域离开旋转轴时，截面是外半径 $R$、内半径 $r$ 的环，面积 $\\pi(R^2-r^2)$，<b>不是<\/b> $\\pi(R-r)^2$。<\/li>\n<li><b>半径 = 到轴的距离<\/b>：绕 $y=2$ 时，点 $(x,y)$ 的半径是 $|2-y|$；绕 $y$ 轴时半径是 $|x|$。<\/li>\n<li><b>体积公式<\/b>：$V=\\int_a^bA(x)dx$，$A(x)$ 是截面面积。<\/li>\n<li><b>体积函数 $V(t)$<\/b>：把积分上限换成 $t$，由微积分基本定理 $V'(t)=A(t)$。<\/li>\n<li><b>拐点<\/b>：函数凹凸性改变的点，看二阶导数两侧是否变号。<\/li>\n<\/ul>\n<p><b>用数字走一遍<\/b>：半圆 $0\\le y\\le\\sqrt{1-x^2}$（$-1\\le x\\le1$）绕 $x$ 轴，应得单位球。<\/p>\n<ol>\n<li>绕 $x$ 轴，竖着切。$x$ 处截面是圆盘，半径 $R=\\sqrt{1-x^2}$，面积 $\\pi(1-x^2)$。<\/li>\n<li>体积 $V=\\pi\\int_{-1}^1(1-x^2)dx=\\pi\\big[x-\\frac{x^3}3\\big]_{-1}^1$。<\/li>\n<li>代值：$\\big(1-\\frac13\\big)-\\big(-1+\\frac13\\big)=\\frac43$，所以 $V=\\frac{4\\pi}3$。<\/li>\n<li>对照球体积公式 $\\frac43\\pi r^3$，$r=1$ 时正是 $\\frac{4\\pi}3$。<\/li>\n<\/ol>\n<p><b>和学过的东西是一回事<\/b>：高中“祖暅原理”（截面积处处相等则体积相等）就是“体积 = 截面面积的积分”；圆锥 $\\frac13\\pi r^2h$、球 $\\frac43\\pi r^3$ 都可以用本课方法推出来。<\/p>\n<p><b>本课怎么学<\/b>：先看第 1 节圆盘与圆环的区别，做 p1（最容易上手）；再做 v1（换成绕 $y=2$，半径要重算）和 v2（绕 $y$ 轴，改成横切）。然后看第 2、3 节，做 p2（真题：体积函数的极限与拐点）。e1 选做。<\/p>\n<p class=\"callout\"><b>卡住时问自己<\/b>：① 旋转轴是哪条线？我是垂直于它切的吗？② 截面上离轴最远和最近的点分别在哪里？外半径、内半径各是多少？③ 面积写成 $\\pi(R^2-r^2)$ 了吗，没写成 $\\pi(R-r)^2$ 吧？<\/p>",
 "c1": "<p><b>这课一句话<\/b>：“下凸”就是曲线像碗口朝上那样往上弯（如 $y=x^2$）。这个形状给出三件好用的事：弦在曲线上方、切线在曲线下方、从左到右弦的斜率越来越大。很多不等式和“最小值唯一”的证明，本质上都在用这几件事。<\/p>\n<p><b>先补这几个词<\/b><\/p>\n<ul>\n<li><b>下凸（convex）<\/b>：任意两点间的弦不在图像下方，即 $f(tx+(1-t)y)\\le tf(x)+(1-t)f(y)$，$t\\in[0,1]$。例：$x^2$、$e^x$。<\/li>\n<li><b>上凸<\/b>：反过来，曲线往下弯。例：$\\ln x$、$\\sqrt x$。注意有的书叫法相反，本课程以“下凸 = 碗口朝上”为准。<\/li>\n<li><b>弦斜率 $k_{ij}$<\/b>：连接图像上第 $i$、$j$ 两点的直线的斜率 $\\frac{f(x_j)-f(x_i)}{x_j-x_i}$。<\/li>\n<li><b>斜率不等式<\/b>：$x_1\\lt x_2\\lt x_3$ 时 $k_{12}\\le k_{13}\\le k_{23}$，口诀“左弦 ≤ 长弦 ≤ 右弦”。<\/li>\n<li><b>切线不等式<\/b>：可导的下凸函数满足 $f(x)\\ge f(a)+f'(a)(x-a)$，图像在任何切线上方。<\/li>\n<li><b>二阶导判别<\/b>：$f''\\ge0$ ⇔ 下凸；$f''\\le0$ ⇔ 上凸。<\/li>\n<li><b>拐点<\/b>：凹凸性改变的点，要写成坐标 $(x_0,f(x_0))$。$f''(x_0)=0$ 只是候选，还要看两侧是否变号。例：$x^4$ 在 $0$ 处 $f''=0$ 但不是拐点。<\/li>\n<li><b>极小值点 / 最小值点<\/b>：极小只比附近的点小，最小比所有点都小。下凸函数的极小一定是最小。<\/li>\n<li><b>Jensen 型不等式<\/b>：$f\\big(\\frac{x+y}2\\big)\\le\\frac{f(x)+f(y)}2$，就是下凸定义取 $t=\\frac12$。<\/li>\n<li><b>Fermat 定理<\/b>：可导函数在内部极值点处导数为 $0$。<\/li>\n<\/ul>\n<p><b>用数字走一遍<\/b>：$f(x)=x^3-3x^2$ 的凹凸区间和拐点。<\/p>\n<ol>\n<li>求导：$f'(x)=3x^2-6x$，$f''(x)=6x-6=6(x-1)$。<\/li>\n<li>符号：$x\\lt1$ 时 $f''\\lt0$（上凸），$x\\gt1$ 时 $f''\\gt0$（下凸）。两侧变号，所以 $x=1$ 处是拐点，$f(1)=1-3=-2$，拐点 $(1,-2)$。<\/li>\n<li>结论：在 $(-\\infty,1]$ 上上凸，在 $[1,+\\infty)$ 上下凸。<\/li>\n<li>用斜率不等式抽查下凸段：取 $1\\lt2\\lt3$，$f(1)=-2$，$f(2)=-4$，$f(3)=0$。$k_{12}=\\frac{-4+2}{1}=-2$，$k_{13}=\\frac{0+2}{2}=1$，$k_{23}=\\frac{0+4}{1}=4$，确实 $-2\\le1\\le4$。<\/li>\n<\/ol>\n<p><b>和学过的东西是一回事<\/b>：高中的均值不等式 $\\frac{x^2+y^2}2\\ge\\big(\\frac{x+y}2\\big)^2$ 就是 $x^2$ 下凸；高中“$e^x\\ge x+1$”“$\\ln x\\le x-1$”就是切线不等式（分别是 $e^x$、$\\ln x$ 在 $x=0$、$x=1$ 处的切线）。<\/p>\n<p><b>本课怎么学<\/b>：先看第 1 节在图上拖三个点，把“左弦 ≤ 长弦 ≤ 右弦”看明白；再看第 2 节的答题格式。题目顺序：p1（求二阶导列符号表，最容易上手）→ v1 → v3（Jensen）→ c1-week11-bounds（切线弦线夹积分）→ p3（切线不等式）→ v2 → p2 → p4 → e1、e2。<\/p>\n<p class=\"callout\"><b>卡住时问自己<\/b>：① 这题用的是哪一件事：弦在上方、切线在下方，还是斜率递增？② 用斜率不等式时，我的三个点按从左到右排好了吗？哪个是 $k_{12}$、哪个是 $k_{23}$？③ 求拐点时，我检查 $f''$ 两侧变号了吗？$f''$ 不存在的点我看了吗？<\/p>",
@@ -5723,6 +5796,18 @@ function viewHome() {
     <p class="lede">这一页按往年期末题型安排复习顺序，不按讲义章节。每一课 30 分钟：讲解 8 分钟 → 概念检测 5 分钟 → 做题 15 分钟 → 把方法卡抄进速查表。${IN_CLAUDE ? "你写的作答会自动保存，Claude 可以直接读到并批改。" : "你写的作答会自动保存在这个浏览器里。"}</p>
   </section>
   <section class="block">
+    <div class="sec-head"><h2>课堂 Week 13｜反常积分</h2></div>
+    <p><a href="#ip4">从零基础导读开始 →</a></p>
+    <div class="days">
+      <span class="live"><a href="#ip4/ip4-limits">截断与分段</a></span>
+      <span class="live"><a href="#ip4/ip4-powers">幂积分与对数换元</a></span>
+      <span class="live"><a href="#ip4/ip4-compare">比较法</a></span>
+      <span class="live"><a href="#ip4/ip4-special">Gamma 与 Beta</a></span>
+      <span class="live"><a href="#ip4/ip4-cauchy">柯西准则与绝对收敛</a></span>
+      <span class="live"><a href="#ip4/ip4-tests">狄利克雷与阿贝尔</a></span>
+    </div>
+  </section>
+  <section class="block">
     <div class="sec-head"><h2>课堂 Week 12｜定积分的应用</h2></div>
     <p>接《学习材料（11）》。第 4 节不定积分可接 <a href="#ip2">Week 11 补练</a>，第 5 节和第 6.1 节从这里开始。</p>
     <div class="days">
@@ -5737,7 +5822,7 @@ function viewHome() {
   </section>
   <section class="block">
     <div class="sec-head"><h2>程序设计专题</h2></div>
-    <p><a href="programming/index.html">C 语言第 11A 讲 · 结构体、数组与指针 →</a></p>
+    <div class="days"><span class="live"><a href="programming/index.html">11A｜结构体、数组与指针</a></span><span class="live"><a href="programming/index.html#lesson11b">11B｜链表、联合体、枚举与拷贝</a></span></div>
   </section>
   <section class="block"><div class="sec-head"><h2>Week 11｜不定积分补练</h2></div><div class="days"><span class="live"><a href="#ip2/p-ip2-long-division">同次分式先长除</a></span><span class="live"><a href="#ip2/p-ip2-odd-power-root">奇次幂换元</a></span><span class="live"><a href="#ip2/p-ip2-square-and-split">配方拆分子</a></span><span class="live"><a href="#ip2/p-ip2-whole-radical">直接设整个根号</a></span><span class="live"><a href="#ip2/p-ip2-repeat-integral">循环分部与移项</a></span><span class="live"><a href="#ip1/ip1-s4">分段原函数</a></span><span class="live"><a href="#m1/p-m1-e1">导数介值定理</a></span></div></section>
   <section class="block"><div class="sec-head"><h2>课堂 Week 11</h2></div><div class="days"><span class="live"><a href="#ip2">积分计算与 Taylor 积分余项</a></span><span class="live"><a href="#i4/i4-s4">习题课：变限积分</a></span><span class="live"><a href="#i6/i6-s4">带权积分中值</a></span><span class="live"><a href="#ir1/p-ir1-week11-error">黎曼和误差</a></span><span class="live"><a href="#c1/p-c1-week11-bounds">用凸性估积分</a></span><span class="live"><a href="#i1">定积分换元与分部复练</a></span><span class="live"><a href="#i2">分部积分递推复练</a></span></div></section>
